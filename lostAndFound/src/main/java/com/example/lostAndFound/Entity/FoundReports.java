@@ -1,13 +1,12 @@
-
 package com.example.lostAndFound.Entity;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+
+
 
 @Entity
 @Table(name = "found_reports")
@@ -20,10 +19,25 @@ public class FoundReports {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long foundReportId;
 
-    private Long organizationId;
-    private Long userId;
-    private Long categoryId;
-    private Long locationId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Categories category;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "location_id", nullable = false)
+    private Location location;
+
+
 
     private String itemName;
     private String description;

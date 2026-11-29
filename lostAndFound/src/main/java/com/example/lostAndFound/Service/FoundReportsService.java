@@ -42,8 +42,8 @@ public class FoundReportsService {
 
         if (existing != null) {
 
-            existing.setCategoryId(foundReports.getCategoryId());
-            existing.setLocationId(foundReports.getLocationId());
+            existing.setCategory(foundReports.getCategory());
+            existing.setLocation(foundReports.getLocation());
             existing.setItemName(foundReports.getItemName());
             existing.setDescription(foundReports.getDescription());
             existing.setFoundDate(foundReports.getFoundDate());
