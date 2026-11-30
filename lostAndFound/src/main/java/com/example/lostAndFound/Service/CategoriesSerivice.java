@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import com.example.lostAndFound.Entity.Categories;
 import com.example.lostAndFound.Repository.CategoriesRepository;
 
-@Service 
+@Service
 public class CategoriesSerivice {
     @Autowired
     CategoriesRepository categoriesRepository;
