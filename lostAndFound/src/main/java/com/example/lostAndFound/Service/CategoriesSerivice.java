@@ -35,7 +35,7 @@ public class CategoriesSerivice {
         {
             categories1.setCategoryName(categories.getCategoryName());
             categories1.setCategoryDescription(categories.getCategoryDescription());
-            return categoriesRepository.save(categories);
+            return categoriesRepository.save(categories1);
         }
         return null;
     }
