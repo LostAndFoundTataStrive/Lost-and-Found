@@ -28,14 +28,13 @@ public class ClaimsService {
         return claimsRepository.findById(id).orElse(null);
     }
 
-    public Claims updatebyid(Integer id, Claims claims) {
-        Claims claims1 =
-                claimsRepository.findById(id).orElse(null);
+    public Claims update(Integer id, Claims claims) {
+        Claims claims1 = claimsRepository.findById(id).orElse(null);
         if (claims1 != null) {
-            claims1.setNotification_status(claims.getNotification_status());
+            claims1.setClaims_status(claims.getClaims_status());
             claims1.setReviewed_at(claims.getReviewed_at());
             claims1.setVerification_details(claims.getVerification_details());
-            claims1.setNotification_created_at(claims.getNotification_created_at());
+            claims1.setClaims_created_at(claims.getClaims_created_at());
             claims1.setReviewed_by(claims.getReviewed_by());
             return claimsRepository.save(claims1);
         }

@@ -21,7 +21,6 @@ public class Notification {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User userId;
-
     private String message;
     private String notification_type;
     private String is_read;

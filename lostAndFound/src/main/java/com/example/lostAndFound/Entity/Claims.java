@@ -20,12 +20,14 @@ public class Claims {
     private User userId;
 
     private String verification_details;
-    private String notification_status;
+    private String claims_status;
     private String reviewed_by;
-    private String notification_created_at;
+    private String claims_created_at;
     private String reviewed_at;
     @ManyToOne
-    private FoundReports foundReport;
+    @JoinColumn(name = "found_id")
+    private FoundReports foundReportId;
     @ManyToOne
-    private Lost lostReport;
+    @JoinColumn(name = "lost_id")
+    private Lost lostReportId;
 }
