@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/Notification")
+@RequestMapping("/notification")
 public class NotificationController {
     @Autowired
     NotificationService notificationService;
