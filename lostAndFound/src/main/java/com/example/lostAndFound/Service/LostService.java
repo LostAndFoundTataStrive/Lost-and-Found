@@ -42,8 +42,9 @@ public class LostService {
 
         if (existing != null) {
 
-            existing.setCategoryId(lost.getCategoryId());
-            existing.setLocationId(lost.getLocationId());
+            existing.setCategory(lost.getCategory());
+            existing.setLocation(lost.getLocation());
+
             existing.setItemName(lost.getItemName());
             existing.setDescription(lost.getDescription());
             existing.setLostDate(lost.getLostDate());
