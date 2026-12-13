@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration</title>
+
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="register-box">
+
+        <h1>Lost and Found Management System</h1>
+        <p class="subtitle">Create your account</p>
+
+        <form id="registerForm">
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="organization">Organization</label>
+            <input type="text" id="organization" placeholder="Enter your organization" required>
+
+            <label for="role">Register As</label>
+            <select id="role" required>
+                <option value="">Select your role</option>
+                <option value="STUDENT">Student</option>
+                <option value="FACULTY">Faculty</option>
+            </select>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create a password" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+            <button type="submit">Register</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script src="register.js"></script>
+
+</body>
+</html>
