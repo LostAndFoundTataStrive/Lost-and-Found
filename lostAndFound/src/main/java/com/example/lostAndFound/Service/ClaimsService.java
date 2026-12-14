@@ -1,11 +1,12 @@
 package com.example.lostAndFound.Service;
 
-import com.example.lostAndFound.Entity.Claims;
-import com.example.lostAndFound.Repository.ClaimsRepository;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.example.lostAndFound.Entity.Claims;
+import com.example.lostAndFound.Repository.ClaimsRepository;
 
 @Service
 public class ClaimsService {

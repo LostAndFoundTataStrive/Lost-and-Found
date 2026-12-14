@@ -1,11 +1,12 @@
 package com.example.lostAndFound.Service;
 
-import com.example.lostAndFound.Entity.Location;
-import com.example.lostAndFound.Repository.LocationRepository;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import com.example.lostAndFound.Entity.Location;
+import com.example.lostAndFound.Repository.LocationRepository;
 
 @Service
 public class LocationService {
