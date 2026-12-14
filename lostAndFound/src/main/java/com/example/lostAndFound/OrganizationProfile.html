@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Profile</title>
+    <link rel="stylesheet" href="OrganizationProfile.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
+    </div>
+
+    <div class="nav-links">
+        <a href="OrganizationHome.html">Home</a>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+</nav>
+
+<main>
+
+    <section class="page-header">
+        <h1>Organization Profile</h1>
+        <p>Enter organization information</p>
+    </section>
+
+    <section class="profile-container">
+
+        <div class="profile-header">
+            <h2>Organization Details</h2>
+        </div>
+
+
+        <form id="profileForm">
+
+            <div class="form-group">
+                <label>Organization ID</label>
+                <input type="text" id="organizationId"
+                       placeholder="Enter organization ID" required>
+            </div>
+
+            <div class="form-group">
+                <label>Organization Name</label>
+                <input type="text" id="name"
+                       placeholder="Enter organization name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Organization Type</label>
+                <select id="organizationType" required>
+                    <option value="">Select Organization Type</option>
+                    <option value="School">School</option>
+                    <option value="College">College</option>
+                    <option value="University">University</option>
+                    <option value="Government Organization">Government Organization</option>
+                    <option value="Private Organization">Private Organization</option>
+                    <option value="NGO">NGO</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Email Domain</label>
+                <input type="text" id="emailDomain"
+                       placeholder="Enter email domain" required>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea id="address" rows="3"
+                          placeholder="Enter organization address"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <select id="status" required>
+                    <option value="">Select Status</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Created At</label>
+                <input type="date" id="createdAt" required>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">Submit</button>
+            </div>
+
+        </form>
+
+
+        <p id="message"></p>
+
+    </section>
+
+</main>
+
+<script src="OrganizationProfile.js"></script>
+
+</body>
+</html>

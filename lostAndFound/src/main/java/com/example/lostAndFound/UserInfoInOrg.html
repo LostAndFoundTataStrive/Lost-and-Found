@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Users</title>
+    <link rel="stylesheet" href="UserInfoInOrg.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
+    </div>
+
+    <div class="nav-links">
+        <a href="OrganizationHome.html">Home</a>
+        <a href="OrganizationProfile.html">Profile</a>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+</nav>
+
+<main>
+
+    <section class="page-header">
+        <h1>Total Users</h1>
+        <p>View registered users in your organization</p>
+    </section>
+
+    <section class="user-summary">
+
+        <div class="summary-card">
+            <h3>Total Registered Users</h3>
+            <h1 id="totalUsers">0</h1>
+        </div>
+
+    </section>
+
+    <section class="users-section">
+
+        <div class="users-header">
+            <h2>User Information</h2>
+
+            <input type="text" id="searchInput"
+                   placeholder="Search users...">
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>User Name</th>
+                    <th>Details</th>
+                    <th>Total Lost Items</th>
+                    <th>Total Found Items</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody id="usersBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="noUsersMessage"></p>
+
+    </section>
+
+</main>
+
+<script src="UserInfoInOrg.js"></script>
+
+</body>
+</html>

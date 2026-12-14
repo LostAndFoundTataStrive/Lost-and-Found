@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Organization Home</title>
+    <link rel="stylesheet" href="OrganizationHome.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
+    </div>
+
+    <a class="home-link">Home</a>
+
+    <div class="profile">
+        <a href="OrganizationProfile.html">Profile</a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="banner">
+        <div>
+            <h1>Lost and Found</h1>
+            <h2>Management System</h2>
+            <p>Report | Search | Claim</p>
+            <h3>Find What Matters!</h3>
+        </div>
+    </section>
+
+    <section class="dashboard">
+
+        <a href="UserInfoInOrg.html" class="card">
+            <h3>Total Users</h3>
+            <h1 id="totalUsers">0</h1>
+        </a>
+
+        <div class="card">
+            <h3>Lost Items</h3>
+            <h1 id="lostItems">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>Found Items</h3>
+            <h1 id="foundItems">0</h1>
+        </div>
+
+    </section>
+
+    <section class="claims-section">
+
+        <div class="claims-header">
+            <h2>Recent Claims</h2>
+            <a href="OrganizationView.html" class="view-all">View All</a>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>User Name</th>
+                    <th>Details</th>
+                    <th>Lost or Found</th>
+                    <th>Status</th>
+                    <th>Claim Date</th>
+                </tr>
+                </thead>
+
+                <tbody id="claimsBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="OrganizationHome.js"></script>
+
+</body>
+</html>

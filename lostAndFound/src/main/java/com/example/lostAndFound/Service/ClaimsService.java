@@ -22,7 +22,7 @@ public class ClaimsService {
 
     public List<Claims> fetch() {
         return claimsRepository.findAll();
-    }              
+    }
 
     public Claims fetchbyid(Integer id) {
         return claimsRepository.findById(id).orElse(null);

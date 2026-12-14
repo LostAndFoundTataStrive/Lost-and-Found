@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>All Claims</title>
+    <link rel="stylesheet" href="OrganizationView.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
+    </div>
+
+    <a href="OrganizationHome.html">Home</a>
+</nav>
+
+<main>
+
+    <section class="page-header">
+        <h1>All Claims</h1>
+        <p>View and manage claims submitted by users</p>
+    </section>
+
+    <section class="claims-section">
+
+        <div class="claims-header">
+            <h2>Claims Information</h2>
+
+            <input type="text" id="searchClaim"
+                   placeholder="Search claims">
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>Claim ID</th>
+                    <th>User ID</th>
+                    <th>User Name</th>
+                    <th>Item Details</th>
+                    <th>Lost or Found</th>
+                    <th>Status</th>
+                    <th>Claim Date</th>
+                </tr>
+                </thead>
+
+                <tbody id="claimsBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="OrganizationView.js"></script>
+
+</body>
+</html>
