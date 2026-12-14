@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7fb;
+    color: #1e293b;
+}
+
+/* Top Navbar */
+.navbar {
+    background-color: #ffffff;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.brand h2 {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brand p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #2563eb;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 3px;
+}
+
+/* Main Container */
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Blue Hero Banner matching OrganizationHome */
+.hero-banner {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 42px 48px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.hero-text h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.hero-text h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    opacity: 0.95;
+}
+
+.hero-text p {
+    font-size: 14px;
+    margin-bottom: 6px;
+    opacity: 0.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.btn-hero {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-lost {
+    background-color: #ffffff;
+    color: #2563eb;
+}
+
+.btn-found {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+/* 3 Stat Cards Row */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h4 {
+    color: #334155;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stat-card .stat-number {
+    color: #2563eb;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* Table Section matching Recent Claims */
+.table-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.table-header h3 {
+    color: #1d4ed8;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.search-box {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 260px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #2563eb;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead tr {
+    background-color: #2557a7;
+    color: #ffffff;
+    text-align: left;
+}
+
+th, td {
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-lost {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-found {
+    background-color: #dcfce7;
+    color: #15803d;
+}
