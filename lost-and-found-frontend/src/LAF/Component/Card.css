@@ -1,0 +1,58 @@
+/* 3-Column Stat Cards Container (.card) */
+.card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+/* Individual Stat Boxes (.lost, .found, .claims) */
+.lost,
+.found,
+.claims {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lost:hover,
+.found:hover,
+.claims:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Stat Labels */
+.lost p,
+.found p,
+.claims p {
+    margin: 0 0 12px 0;
+    color: #334155;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Stat Numbers (0) */
+.lost h1,
+.found h1,
+.claims h1 {
+    margin: 0;
+    color: #2563eb;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* Responsive Layout for Mobile / Tablet */
+@media (max-width: 768px) {
+    .card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 20px auto;
+    }
+}

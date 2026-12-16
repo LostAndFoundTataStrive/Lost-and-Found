@@ -1,4 +1,5 @@
 import Banner from "../Component/Banner"
+import Card from "../Component/Card"
 import Header from "../Component/Header"
 
 const Main=()=>{
@@ -6,6 +7,7 @@ const Main=()=>{
         <div>
             <Header/>
             <Banner/>
+            <Card/>
         </div>
     )
 }

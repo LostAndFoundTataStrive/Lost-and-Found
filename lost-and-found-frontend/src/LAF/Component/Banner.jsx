@@ -3,8 +3,8 @@ import './Banner.css'
 const Title=()=>{
     return(
         <div className="top">
-            <p>Recover What's Lost,<br/>
-                Return What's Found
+            <p>Recover What's Lost<br/>
+                Return What's Found!
             </p>
             
         </div>
