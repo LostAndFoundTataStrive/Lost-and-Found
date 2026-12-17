@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Home - Lost and Found Management System</title>
     <link rel="stylesheet" href="UserHomePage.css">
 </head>
+
 <body>
 
     <!-- Top Navbar -->
@@ -60,7 +62,13 @@
         <section class="table-card">
             <div class="table-header">
                 <h3>Recent Lost & Found Items</h3>
-                <input type="text" id="searchInput" class="search-box" placeholder="Search by item or location..." onkeyup="filterTable()">
+
+                <div class="search-actions">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Search by item or location..."
+                        onkeyup="filterTable()">
+
+                    <a href="LAFView.html" class="view-all">View All →</a>
+                </div>
             </div>
 
             <table>
@@ -75,7 +83,7 @@
                         <th>Date</th>
                     </tr>
                 </thead>
-                
+
             </table>
         </section>
 
@@ -92,4 +100,5 @@
         }
     </script>
 </body>
+
 </html>
