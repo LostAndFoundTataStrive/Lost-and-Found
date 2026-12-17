@@ -1,0 +1,124 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f6fa;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* Main Container */
+.main-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    color: #2454bd;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+/* Content Box */
+.content-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    min-height: 350px;
+    overflow: hidden;
+}
+
+/* Details Section */
+.details-section {
+    padding: 30px;
+    border-right: 2px solid #e5e7eb;
+}
+
+.details-section h2,
+.lostitem-section h2 {
+    color: #2454bd;
+    font-size: 23px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Details Header */
+.details-header {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    background-color: #edf3ff;
+    padding: 15px;
+    border-radius: 7px;
+    font-weight: bold;
+    color: #344054;
+}
+
+/* Details List */
+.details-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    padding: 18px 15px;
+    border-bottom: 1px solid #ddd;
+    color: #344054;
+}
+
+/* Lost Item Section */
+.lostitem-section {
+    padding: 30px;
+}
+
+/* Empty Message */
+.empty-message {
+    text-align: center;
+    padding: 30px 10px;
+    color: #888;
+    font-size: 17px;
+}
+
+/* Lost Item Card */
+.item-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.item-card h3 {
+    color: #344054;
+    margin-bottom: 10px;
+}
+
+.item-card p {
+    color: #667085;
+    margin-bottom: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .content-box {
+        grid-template-columns: 1fr;
+    }
+
+    .details-section {
+        border-right: none;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
