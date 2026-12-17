@@ -1,0 +1,338 @@
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f3f7fa;
+    color: #334155;
+}
+
+
+/* Navigation Bar */
+
+.navbar {
+    width: 100%;
+    height: 85px;
+    background-color: #172554;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.brand {
+    color: white;
+}
+
+.brand h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.brand p {
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #60a5fa;
+}
+
+.nav-links a.active {
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+
+/* Main Container */
+
+.container {
+    width: 75%;
+    margin: 40px auto;
+    padding: 35px 45px;
+
+    background-color: white;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+
+/* Heading */
+
+.container h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+
+/* Form Grid */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 30px;
+}
+
+
+/* Form Groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+
+/* Input Fields and Select */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    background-color: #f8fafc;
+
+    font-size: 15px;
+    color: #334155;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+
+/* Input Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #2563eb;
+
+    background-color: white;
+
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
+
+/* Description */
+
+.description {
+    margin-top: 5px;
+}
+
+.form-group textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+
+/* Upload Image Section */
+
+.upload-section {
+    margin-top: 5px;
+}
+
+.upload-box {
+
+    width: 100%;
+    min-height: 130px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px dashed #93b4f5;
+    border-radius: 10px;
+
+    background-color: #f0f6ff;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background-color: #e0edff;
+    border-color: #2563eb;
+}
+
+.upload-box span {
+    color: #2563eb;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.upload-box small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* Image Preview */
+
+#imagePreview {
+    display: none;
+
+    max-width: 220px;
+    max-height: 180px;
+
+    margin-top: 15px;
+
+    object-fit: contain;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+
+/* Buttons */
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.button-group button {
+
+    width: 170px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+/* Cancel Button */
+
+.cancel-btn {
+    background-color: #dc2626;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #991b1b;
+    transform: translateY(-2px);
+}
+
+
+/* Submit Button */
+
+.submit-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        padding: 0 20px;
+        height: auto;
+        min-height: 80px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .brand h2 {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 25px 20px;
+    }
+
+    .container h1 {
+        font-size: 26px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+}

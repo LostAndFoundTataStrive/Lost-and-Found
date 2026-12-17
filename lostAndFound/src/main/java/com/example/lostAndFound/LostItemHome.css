@@ -1,0 +1,332 @@
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f3f7fa;
+    color: #334155;
+}
+
+
+/* Navigation Bar */
+
+nav {
+    width: 100%;
+    height: 85px;
+    background-color: #172554;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    color: white;
+}
+
+.logo h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.logo p {
+    font-size: 14px;
+    color: #dbeafe;
+}
+
+.home-link {
+    margin-left: auto;
+    margin-right: 40px;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+}
+
+.home-link:hover {
+    color: #60a5fa;
+}
+
+.profile a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+}
+
+.profile a:hover {
+    color: #60a5fa;
+}
+
+
+/* Main Section */
+
+main {
+    width: 100%;
+    padding: 1px 0 40px;
+}
+
+
+/* Banner Section */
+
+.banner {
+    width: 83%;
+    min-height: 230px;
+    margin: 30px auto;
+    padding: 35px 60px;
+
+    background: linear-gradient(
+        110deg,
+        #3b82f6,
+        #2563eb
+    );
+
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.15);
+}
+
+.banner-content h1 {
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.banner-content h2 {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.banner-content p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.banner-content h3 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+
+/* Form Section */
+
+.form-section {
+    width: 83%;
+    margin: 35px auto;
+    padding: 35px 40px;
+
+    background-color: white;
+
+    border-radius: 15px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2 {
+    font-size: 25px;
+    color: #2563eb;
+
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+
+    border-bottom: 2px solid #e5e7eb;
+}
+
+
+/* Form Groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+
+    background-color: white;
+
+    font-size: 15px;
+    color: #334155;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+
+/* Input Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
+
+/* Description */
+
+.form-group textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+
+/* File Input */
+
+.form-group input[type="file"] {
+    background-color: #f8fafc;
+    cursor: pointer;
+}
+
+
+/* Date Input */
+
+.form-group input[type="date"] {
+    cursor: pointer;
+}
+
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.buttons button {
+    min-width: 190px;
+    padding: 14px 22px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+/* Submit Button */
+
+.submit-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* Reset Button */
+
+.reset-btn {
+    background-color: #dc2626;
+    color: white;
+}
+
+.reset-btn:hover {
+    background-color: #b91c1c;
+    transform: translateY(-2px);
+}
+
+
+/* Success Message */
+
+#message {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+
+/* Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        padding: 0 20px;
+        height: 75px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+
+    .logo p {
+        font-size: 12px;
+    }
+
+    .home-link {
+        margin-right: 15px;
+        font-size: 14px;
+    }
+
+    .profile a {
+        font-size: 14px;
+    }
+
+    .banner {
+        width: 92%;
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .banner-content h1 {
+        font-size: 30px;
+    }
+
+    .banner-content h2 {
+        font-size: 21px;
+    }
+
+    .form-section {
+        width: 92%;
+        padding: 25px 20px;
+    }
+
+    .form-section h2 {
+        font-size: 22px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+}

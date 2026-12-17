@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item - Lost and Found Management System</title>
+    <link rel="stylesheet" href="FoundItem.css">
+</head>
+<body>
+
+<!-- Top Navbar -->
+<header class="navbar">
+    <div class="brand">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
+    </div>
+    <nav class="nav-links">
+        <a href="UserHomePage.html">Home</a>
+        <a href="FoundItem.html" class="active">Lost Item</a>
+        <a href="UserProfile.html">Profile</a>
+    </nav>
+</header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Item Report</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="LostItem.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Lost Item Report</h1>
+
+    <p class="subtitle">
+        Fill in the details of the item you found so the owner can claim it.
+    </p>
+
+    <form id="lostItemForm">
+
+        <div class="form-grid">
+
+            <!-- Category -->
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Wallet">Wallet</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Item Name -->
+            <div class="form-group">
+                <label for="itemName">Item Name</label>
+                <input
+                        type="text"
+                        id="itemName"
+                        placeholder="e.g. Black Wallet"
+                        required>
+            </div>
+
+            <!-- Date Found -->
+            <div class="form-group">
+                <label for="dateFound">Date Found</label>
+                <input
+                        type="date"
+                        id="dateFound"
+                        required>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input
+                        type="text"
+                        id="location"
+                        placeholder="e.g. Cafeteria"
+                        required>
+            </div>
+
+        </div>
+
+        <!-- Description -->
+        <div class="form-group description">
+            <label for="description">Description</label>
+            <textarea
+                    id="description"
+                    placeholder="Color, brand, or distinguishing details..."
+                    required></textarea>
+        </div>
+
+        <!-- Upload Image -->
+        <div class="form-group upload-section">
+
+            <label>Upload Item Picture</label>
+
+            <label for="itemImage" class="upload-box">
+                <span>+ Click to Upload Picture</span>
+                <small>Supports JPG, PNG, JPEG</small>
+            </label>
+
+            <input
+                    type="file"
+                    id="itemImage"
+                    accept=".jpg,.jpeg,.png"
+                    hidden>
+
+            <img id="imagePreview" alt="Image Preview">
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+
+            <button type="button" id="cancelBtn" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button type="submit" class="submit-btn">
+                Submit
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- JavaScript Connection -->
+<script src="LostItem.js"></script>
+
+</body>
+</html>

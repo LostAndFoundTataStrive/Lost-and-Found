@@ -1,0 +1,88 @@
+/* Main Blue Hero Banner Container */
+.banner {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 48px 32px;
+    margin: 30px auto;
+    max-width: 1150px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+}
+
+/* Title Section (.top) */
+.top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.top p {
+    margin: 0;
+    font-size: 70px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+/* Buttons Container (.btn) on the next line */
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* First Button: + Report Lost Item */
+.btn button:first-child {
+    background-color: #ffffff;
+    color: #2563eb;
+}
+
+.btn button:first-child:hover {
+    background-color: #f8fafc;
+}
+
+/* Second Button: + Report Found Item */
+.btn button:last-child {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+.btn button:last-child:hover {
+    background-color: #15803d;
+}
+
+/* Responsive Layout for Mobile / Tablet */
+@media (max-width: 768px) {
+    .banner {
+        padding: 36px 20px;
+        margin: 20px 16px;
+    }
+
+    .top h3 {
+        font-size: 24px;
+    }
+}
