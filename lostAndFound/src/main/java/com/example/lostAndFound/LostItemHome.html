@@ -1,66 +1,124 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Lost Item Home</title>
-
-    <!-- CSS Connection -->
-    <link rel="stylesheet" href="LostItemHome.css">
+    <title>Lost Item</title>
+    <link rel="stylesheet" href="LostItem.css">
 </head>
 
 <body>
 
-<div class="main-container">
-
-    <h1>Lost Item</h1>
-
-    <div class="content-box">
-
-        <!-- Details Section -->
-        <div class="details-section">
-
-            <h2>Details</h2>
-
-            <div class="details-header">
-                <span>S.No</span>
-                <span>Name</span>
-            </div>
-
-            <div id="detailsList">
-
-                <div class="empty-message">
-                    Empty
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- Lost Item Section -->
-        <div class="lostitem-section">
-
-            <h2>Lost Item</h2>
-
-            <div id="lostItemList">
-
-                <div class="empty-message">
-                    No Lost Items Available
-                </div>
-
-            </div>
-
-        </div>
-
+<nav>
+    <div class="logo">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
     </div>
 
-</div>
+    <a href="OrganizationHome.html" class="home-link">Home</a>
 
-<!-- JavaScript Connection -->
-<script src="LostItemHome.js"></script>
+    <div class="profile">
+        <a href="OrganizationProfile.html">Profile</a>
+    </div>
+</nav>
+
+<main>
+
+    <!-- Banner Section -->
+
+    <section class="banner">
+
+        <div class="banner-content">
+            <h1>Lost Item</h1>
+            <h2>Report Your Lost Item</h2>
+            <p>Report | Search | Claim</p>
+            <h3>Find What Matters!</h3>
+        </div>
+
+    </section>
+
+
+    <!-- Lost Item Form -->
+
+    <section class="form-section">
+
+        <h2>Lost Item Details</h2>
+
+        <form id="lostItemForm">
+
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" id="itemName"
+                       placeholder="Enter item name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Electronics</option>
+                    <option>Documents</option>
+                    <option>Clothing</option>
+                    <option>Bags</option>
+                    <option>Accessories</option>
+                    <option>Jewellery</option>
+                    <option>Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+
+                <textarea id="description"
+                          placeholder="Enter item description"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Lost Date</label>
+                <input type="date" id="lostDate" required>
+            </div>
+
+            <div class="form-group">
+                <label>Lost Location</label>
+                <input type="text" id="location"
+                       placeholder="Enter lost location" required>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Item Image</label>
+                <input type="file" id="itemImage" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" id="contact"
+                       placeholder="Enter 10 digit contact number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="submit-btn">
+                    Submit Lost Item
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+</main>
+
+<script src="LostItem.js"></script>
 
 </body>
 </html>

@@ -1,75 +1,64 @@
 
-// Get HTML elements
-const detailsList = document.getElementById("detailsList");
-const lostItemList = document.getElementById("lostItemList");
+const form = document.getElementById("lostItemForm");
 
-// Lost Item Details
-const lostItems = [
-    // Example:
-    // {
-    //     name: "Rakshita",
-    //     itemName: "Black Wallet",
-    //     category: "Wallet",
-    //     location: "Cafeteria"
-    // }
-];
+form.addEventListener("submit", function(event) {
 
-// Display Details
-function displayLostItems() {
+    event.preventDefault();
 
-    detailsList.innerHTML = "";
-    lostItemList.innerHTML = "";
+    // Get form values
 
-    // Check whether data is empty
-    if (lostItems.length === 0) {
+    let itemName = document.getElementById("itemName").value;
+    let category = document.getElementById("category").value;
+    let description = document.getElementById("description").value;
+    let lostDate = document.getElementById("lostDate").value;
+    let location = document.getElementById("location").value;
+    let contact = document.getElementById("contact").value;
 
-        detailsList.innerHTML = `
-            <div class="empty-message">
-                Empty
-            </div>
-        `;
+    let itemImage = document.getElementById("itemImage").files[0];
 
-        lostItemList.innerHTML = `
-            <div class="empty-message">
-                No Lost Items Available
-            </div>
-        `;
+    // Create lost item object
 
-        return;
-    }
+    let lostItem = {
 
-    // Display each lost item
-    lostItems.forEach((item, index) => {
+        itemId: Date.now(),
 
-        // Details Section
-        const detailsRow = document.createElement("div");
+        itemName: itemName,
+        category: category,
+        description: description,
+        lostDate: lostDate,
+        location: location,
+        contact: contact,
 
-        detailsRow.className = "details-row";
+        imageName: itemImage ? itemImage.name : "",
 
-        detailsRow.innerHTML = `
-            <span>${index + 1}</span>
-            <span>${item.name}</span>
-        `;
+        status: "Lost"
 
-        detailsList.appendChild(detailsRow);
+    };
 
+    // Get existing lost items
 
-        // Lost Item Section
-        const itemCard = document.createElement("div");
+    let lostItems = JSON.parse(
+        localStorage.getItem("lostItems")
+    ) || [];
 
-        itemCard.className = "item-card";
+    // Add new item
 
-        itemCard.innerHTML = `
-            <h3>${item.itemName}</h3>
-            <p><strong>Category:</strong> ${item.category}</p>
-            <p><strong>Location:</strong> ${item.location}</p>
-        `;
+    lostItems.push(lostItem);
 
-        lostItemList.appendChild(itemCard);
+    // Store in localStorage
 
-    });
+    localStorage.setItem(
+        "lostItems",
+        JSON.stringify(lostItems)
+    );
 
-}
+    // Display success message
 
-// Call Function
-displayLostItems();
+    document.getElementById("message").innerText =
+        "Lost item reported successfully!";
+
+    // Reset form
+
+    form.reset();
+
+});
