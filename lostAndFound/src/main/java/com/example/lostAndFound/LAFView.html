@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Home - Lost and Found Management System</title>
+    <link rel="stylesheet" href="UserHomePage.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">
+        <h2>Lost and Found</h2>
+        <p>Management System</p>
+    </div>
+</header>
+<section class="table-card">
+    <div class="table-header">
+        <h3>Recent Lost & Found Items</h3>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search by item or location..." onkeyup="filterTable()">
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Item ID</th>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Lost or Found</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+        </thead>
+
+    </table>
+</section>
+</body>
+</html>
