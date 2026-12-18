@@ -1,0 +1,107 @@
+/* Page Wrapper */
+.form {
+    background-color: #f3f6f9;
+    min-height: 100vh;
+    padding: 36px 20px 60px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Centered Blue Heading */
+.form .title {
+    text-align: center;
+    color: #1a5bb8;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 28px 0;
+}
+
+/* White Form Card */
+.form .section {
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 36px 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;   /* <-- Fixes centered labels */
+    text-align: left;
+}
+
+/* Labels */
+.form .section label {
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+    margin-top: 18px;
+}
+
+.form .section label:first-child {
+    margin-top: 0;
+}
+
+/* Inputs */
+.form .section input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form .section input::placeholder {
+    color: #9ca3af;
+}
+
+.form .section input:focus {
+    border-color: #2b74c7;
+    box-shadow: 0 0 0 3px rgba(43, 116, 199, 0.15);
+}
+
+/* File Input Spacing */
+.form .section input[type="file"] {
+    padding: 10px 12px;
+    cursor: pointer;
+}
+
+/* Centered Submit Button */
+.form .section .btn {
+    align-self: center;
+    margin-top: 28px;
+    background-color: #2678d8;
+    color: #ffffff;
+    border: none;
+    padding: 12px 38px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.form .section .btn:hover {
+    background-color: #1d62b5;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    .form {
+        padding: 24px 14px 40px;
+    }
+
+    .form .title {
+        font-size: 26px;
+    }
+
+    .form .section {
+        padding: 24px 20px;
+    }
+}

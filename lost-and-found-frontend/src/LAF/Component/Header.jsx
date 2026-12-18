@@ -22,11 +22,33 @@ const Section=()=>{
     )
 }
 
+const Profile = () => {
+    const savedProfile = JSON.parse(localStorage.getItem("laf_user_profile") || "null");
+    const image = savedProfile?.profilePicture || null;
+    const fullName = savedProfile?.fullName?.trim() || "";
+    const initial = fullName ? fullName.charAt(0).toUpperCase() : "U";
+
+    return (
+        <a
+            href="/profile"
+            className="header-avatar"
+            title={fullName ? `${fullName} - Go to Profile` : "Go to Profile"}
+        >
+            {image ? (
+                <img src={image} alt={fullName || "Profile"} />
+            ) : (
+                <span>{initial}</span>
+            )}
+        </a>
+    );
+};
+
 const Header=()=>{
     return(
         <div className="header">
             <Logo/>
             <Section/>
+            <Profile/>
         </div>
     )
 }

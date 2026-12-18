@@ -1,0 +1,122 @@
+/* Main Section Card Container */
+.section {
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 24px 28px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Title (.left) */
+.left h3 {
+    margin: 0;
+    color: #1d4ed8;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Search Bar (.search) */
+.search {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.search input {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 14px;
+    width: 240px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search input:focus {
+    border-color: #2563eb;
+}
+
+.search button {
+    padding: 8px 12px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.search button:hover {
+    background-color: #1d4ed8;
+}
+
+/* View All Link (.view) */
+.view a {
+    color: white;
+    border: 2px solid blue;
+    background-color: blue;
+    padding: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.view a:hover {
+    color: rgb(183, 166, 166);
+    text-decoration: underline;
+}
+
+/* Table Header Bar (.table) - Forces onto a new full-width row */
+.table {
+    width: 100%;
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.table .list {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 14px 18px;
+    background-color: #2557a7;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 700px;
+}
+
+.table .list li {
+    text-align: left;
+    padding: 0 6px;
+}
+
+/* Responsive Layout for Mobile / Tablet */
+@media (max-width: 768px) {
+    .section {
+        margin: 20px 16px;
+        padding: 20px;
+    }
+
+    .search {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .search input {
+        flex: 1;
+        width: auto;
+    }
+}
