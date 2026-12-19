@@ -59,48 +59,68 @@
     background-color: #1d4ed8;
 }
 
-/* View All Link (.view) */
+/* View All Button (.view) */
 .view a {
-    color: white;
-    border: 2px solid blue;
-    background-color: blue;
-    padding: 8px;
+    display: inline-block;
+    color: #ffffff;
+    background-color: #2563eb;
+    padding: 8px 16px;
+    border-radius: 6px;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
-    transition: color 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
 .view a:hover {
-    color: rgb(183, 166, 166);
-    text-decoration: underline;
+    background-color: #1d4ed8;
 }
 
-/* Table Header Bar (.table) - Forces onto a new full-width row */
-.table {
+/* Proper HTML Table Wrapper */
+.table-wrapper {
     width: 100%;
     margin-top: 8px;
     overflow-x: auto;
 }
 
-.table .list {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    align-items: center;
-    list-style: none;
-    margin: 0;
-    padding: 14px 18px;
-    background-color: #2557a7;
-    color: #ffffff;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
+.list-table {
+    width: 100%;
+    border-collapse: collapse;
     min-width: 700px;
 }
 
-.table .list li {
+/* Blue Header Bar */
+.list-table thead {
+    background-color: #2557a7;
+    color: #ffffff;
+}
+
+.list-table th {
+    padding: 14px 16px;
     text-align: left;
-    padding: 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.list-table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.list-table th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+/* Table Body Rows (for when you add data later) */
+.list-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    color: #334155;
+}
+
+.list-table tbody tr:hover {
+    background-color: #f8fafc;
 }
 
 /* Responsive Layout for Mobile / Tablet */

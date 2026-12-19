@@ -27,16 +27,23 @@ const View=()=>{
 
 const Table=()=>{
     return(
-        <div className="table">
-            <ul className="list">
-                <li>Item ID</li>
-                <li>Item Name</li>
-                <li>Date</li>
-                <li>Category</li>
-                <li>Location</li>
-                <li>Lost/Found</li>
-                <li>Status</li>
-            </ul>
+        <div className="table-wrapper">
+            <table className="list-table">
+                <thead>
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Item Name</th>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Lost/Found</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+            </table>
         </div>
     )
 }
