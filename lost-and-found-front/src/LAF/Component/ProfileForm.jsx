@@ -186,17 +186,57 @@ const ProfileForm = () => {
         }
     };
 
-    // DELETE
+    // DELETE: Delete all user records (notifications, claims, lost, found) then delete the user profile
     const handleDelete = async () => {
         if (!formData.userId) return;
-        if (!window.confirm(`Are you sure you want to delete User ID ${formData.userId}?`)) return;
+        if (
+            !window.confirm(
+                `Are you sure you want to delete User ID ${formData.userId} and ALL associated records? This cannot be undone.`
+            )
+        ) {
+            return;
+        }
 
         setError("");
         setSuccess("");
         setSubmitting(true);
 
+        const targetUserId = Number(formData.userId);
+
+        // Helper: fetch a resource, filter rows owned by this user, and DELETE each row
+        const deleteUserRecords = async (resource, idField, getOwnerId) => {
+    try {
+        const res = await fetch(`http://localhost:8080/${resource}/fetch`);
+        if (!res.ok) return;
+
+        const data = await res.json();
+        const userRows = (Array.isArray(data) ? data : []).filter(
+            (row) => Number(getOwnerId(row)) === targetUserId
+        );
+
+        await Promise.all(
+            userRows.map((row) =>
+                fetch(`http://localhost:8080/${resource}/delete/${row[idField]}`, {
+                    method: "DELETE"
+                })
+            )
+        );
+    } catch (err) {
+        console.warn(`Skipping ${resource}:`, err);
+    }
+};
+
         try {
-            const res = await fetch(`http://localhost:8080/user/delete/${formData.userId}`, {
+            // 1. Delete child records first (Notifications & Claims)
+            await deleteUserRecords("notification", "notificationId", (n) => n.user?.userId);
+            await deleteUserRecords("claims", "claimId", (c) => c.user?.userId);
+
+            // 2. Delete Lost & Found reports belonging to this user
+            await deleteUserRecords("lost", "lostReportId", (l) => l.user?.userId);
+            await deleteUserRecords("foundReports", "foundReportId", (f) => f.user?.userId);
+
+            // 3. Now delete the User profile itself
+            const res = await fetch(`http://localhost:8080/user/delete/${targetUserId}`, {
                 method: "DELETE"
             });
 
@@ -209,8 +249,9 @@ const ProfileForm = () => {
 
             localStorage.removeItem("laf_user_profile");
             setFormData(EMPTY_FORM);
-            alert("Profile deleted successfully!");
-            setSuccess("Profile deleted successfully.");
+            window.dispatchEvent(new Event("laf_data_updated"));
+            alert("Profile and all associated records deleted successfully!");
+            setSuccess("Profile and all associated records deleted successfully.");
         } catch (err) {
             console.error("Network error:", err);
             setError("Cannot reach Spring Boot backend on http://localhost:8080");

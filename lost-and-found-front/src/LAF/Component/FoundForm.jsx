@@ -175,12 +175,9 @@ const FoundForm = () => {
 
         setSubmitting(true);
 
-        const orgId = Number(
-            passedEditItem?.organization?.organizationid || currentUser.organizationId
-        ) || 1;
-        const userId = Number(
-            passedEditItem?.user?.userId || currentUser.userId
-        );
+        const orgId =
+            Number(passedEditItem?.organization?.organizationid || currentUser.organizationId) || 1;
+        const userId = Number(passedEditItem?.user?.userId || currentUser.userId);
         const typedLocation = formData.locationName.trim();
         const selectedCategoryName = formData.categoryName.trim();
 
@@ -210,14 +207,6 @@ const FoundForm = () => {
                     setSubmitting(false);
                     return;
                 }
-
-                alert(
-                    isUpdating
-                        ? "Found item updated successfully!"
-                        : "Found item submitted successfully!"
-                );
-                window.dispatchEvent(new Event("laf_data_updated"));
-                navigate("/");
 
                 const newCategory = await catRes.json();
                 categoryId = newCategory.categoryId;
@@ -253,7 +242,8 @@ const FoundForm = () => {
             }
 
             const isUpdating = editingId !== null;
-            const originalReport = foundReports.find((r) => r.foundReportId === editingId) || passedEditItem;
+            const originalReport =
+                foundReports.find((r) => r.foundReportId === editingId) || passedEditItem;
 
             const payload = {
                 ...(isUpdating ? { foundReportId: Number(editingId) } : {}),
@@ -266,7 +256,9 @@ const FoundForm = () => {
                 foundDate: formData.foundDate,
                 imageUrl: formData.imageUrl,
                 status: isUpdating
-                    ? (isOrganization ? formData.status : originalReport?.status || "PENDING")
+                    ? isOrganization
+                        ? formData.status
+                        : originalReport?.status || "PENDING"
                     : "PENDING"
             };
 
@@ -287,6 +279,11 @@ const FoundForm = () => {
                 return;
             }
 
+            alert(
+                isUpdating
+                    ? "Found item updated successfully!"
+                    : "Found item submitted successfully!"
+            );
             window.dispatchEvent(new Event("laf_data_updated"));
             navigate("/");
         } catch (err) {
@@ -460,57 +457,68 @@ const FoundForm = () => {
                 </div>
             </form>
 
-            {/* Fetched Found Reports Table with Update & Delete */}
-            <div className="found-card" style={{ marginTop: "24px", overflowX: "auto" }}>
-                <h3>Found Reports</h3>
-                <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "12px" }}>
-                    <thead>
-                        <tr style={{ textAlign: "left", borderBottom: "1px solid #e5e7eb" }}>
-                            <th style={{ padding: "8px" }}>ID</th>
-                            <th style={{ padding: "8px" }}>User ID</th>
-                            <th style={{ padding: "8px" }}>Item</th>
-                            <th style={{ padding: "8px" }}>Date</th>
-                            <th style={{ padding: "8px" }}>Category</th>
-                            <th style={{ padding: "8px" }}>Location</th>
-                            <th style={{ padding: "8px" }}>Status</th>
-                            <th style={{ padding: "8px" }}>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {foundReports.length === 0 ? (
-                            <tr>
-                                <td colSpan="8" style={{ textAlign: "center", padding: "16px" }}>
-                                    No found reports yet.
-                                </td>
+            {/* Show Found Reports table only when NOT editing/updating */}
+            {!editingId && (
+                <div className="found-card" style={{ marginTop: "24px", overflowX: "auto" }}>
+                    <h3>Found Reports</h3>
+                    <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "12px" }}>
+                        <thead>
+                            <tr style={{ textAlign: "left", borderBottom: "1px solid #e5e7eb" }}>
+                                <th style={{ padding: "8px" }}>ID</th>
+                                <th style={{ padding: "8px" }}>User ID</th>
+                                <th style={{ padding: "8px" }}>Item</th>
+                                <th style={{ padding: "8px" }}>Date</th>
+                                <th style={{ padding: "8px" }}>Category</th>
+                                <th style={{ padding: "8px" }}>Location</th>
+                                <th style={{ padding: "8px" }}>Status</th>
+                                <th style={{ padding: "8px" }}>Actions</th>
                             </tr>
-                        ) : (
-                            foundReports.map((report) => (
-                                <tr key={report.foundReportId} style={{ borderBottom: "1px solid #f3f4f6" }}>
-                                    <td style={{ padding: "8px" }}>{report.foundReportId}</td>
-                                    <td style={{ padding: "8px" }}>{report.user?.userId ?? "-"}</td>
-                                    <td style={{ padding: "8px" }}>{report.itemName}</td>
-                                    <td style={{ padding: "8px" }}>{report.foundDate}</td>
-                                    <td style={{ padding: "8px" }}>{report.category?.categoryName || "-"}</td>
-                                    <td style={{ padding: "8px" }}>{report.location?.locationname || "-"}</td>
-                                    <td style={{ padding: "8px" }}>{report.status || "PENDING"}</td>
-                                    <td style={{ padding: "8px", display: "flex", gap: "8px" }}>
-                                        <button type="button" onClick={() => handleEdit(report)}>
-                                            Edit
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => handleDelete(report.foundReportId, report.itemName)}
-                                            style={{ color: "#dc2626" }}
-                                        >
-                                            Delete
-                                        </button>
+                        </thead>
+                        <tbody>
+                            {foundReports.length === 0 ? (
+                                <tr>
+                                    <td colSpan="8" style={{ textAlign: "center", padding: "16px" }}>
+                                        No found reports yet.
                                     </td>
                                 </tr>
-                            ))
-                        )}
-                    </tbody>
-                </table>
-            </div>
+                            ) : (
+                                foundReports.map((report) => (
+                                    <tr
+                                        key={report.foundReportId}
+                                        style={{ borderBottom: "1px solid #f3f4f6" }}
+                                    >
+                                        <td style={{ padding: "8px" }}>{report.foundReportId}</td>
+                                        <td style={{ padding: "8px" }}>{report.user?.userId ?? "-"}</td>
+                                        <td style={{ padding: "8px" }}>{report.itemName}</td>
+                                        <td style={{ padding: "8px" }}>{report.foundDate}</td>
+                                        <td style={{ padding: "8px" }}>
+                                            {report.category?.categoryName || "-"}
+                                        </td>
+                                        <td style={{ padding: "8px" }}>
+                                            {report.location?.locationname || "-"}
+                                        </td>
+                                        <td style={{ padding: "8px" }}>{report.status || "PENDING"}</td>
+                                        <td style={{ padding: "8px", display: "flex", gap: "8px" }}>
+                                            <button type="button" onClick={() => handleEdit(report)}>
+                                                Edit
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    handleDelete(report.foundReportId, report.itemName)
+                                                }
+                                                style={{ color: "#dc2626" }}
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            )}
         </div>
     );
 };
