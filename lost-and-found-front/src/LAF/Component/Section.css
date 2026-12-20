@@ -1,0 +1,142 @@
+/* Main Section Card Container */
+.section {
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 24px 28px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Title (.left) */
+.left h3 {
+    margin: 0;
+    color: #1d4ed8;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Search Bar (.search) */
+.search {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.search input {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 14px;
+    width: 240px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search input:focus {
+    border-color: #2563eb;
+}
+
+.search button {
+    padding: 8px 12px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.search button:hover {
+    background-color: #1d4ed8;
+}
+
+/* View All Button (.view) */
+.view a {
+    display: inline-block;
+    color: #ffffff;
+    background-color: #2563eb;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.view a:hover {
+    background-color: #1d4ed8;
+}
+
+/* Proper HTML Table Wrapper */
+.table-wrapper {
+    width: 100%;
+    margin-top: 8px;
+    overflow-x: auto;
+}
+
+.list-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+/* Blue Header Bar */
+.list-table thead {
+    background-color: #2557a7;
+    color: #ffffff;
+}
+
+.list-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.list-table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.list-table th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+/* Table Body Rows (for when you add data later) */
+.list-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    color: #334155;
+}
+
+.list-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Responsive Layout for Mobile / Tablet */
+@media (max-width: 768px) {
+    .section {
+        margin: 20px 16px;
+        padding: 20px;
+    }
+
+    .search {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .search input {
+        flex: 1;
+        width: auto;
+    }
+}
