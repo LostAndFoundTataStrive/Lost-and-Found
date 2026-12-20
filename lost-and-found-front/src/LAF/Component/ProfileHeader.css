@@ -1,11 +1,11 @@
-/* Blue Top Header Bar */
+/* Top Header Bar */
 .head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: white;
-    padding: 14px 40px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+    padding: 12px 48px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -13,6 +13,11 @@
 
 /* Logo Section */
 .head .img {
+    display: flex;
+    align-items: center;
+}
+
+.head .img a {
     display: flex;
     align-items: center;
 }
@@ -28,24 +33,26 @@
 .head .list ul {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 28px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-/* White "Home" Link */
-.head .list ul a {
-    color: #ffffff;
+/* "Home" Link — matches Header.css */
+.head .list ul li a {
     text-decoration: none;
+    color: #1e40af;
     font-size: 15px;
-    font-weight: 500;
-    transition: opacity 0.2s ease;
+    font-weight: 600;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.head .list ul a:hover {
-    text-decoration: underline;
-    opacity: 0.9;
+.head .list ul li a:hover {
+    color: #2563eb;
+    border-bottom: 2px solid #2563eb;
 }
 
 /* Red "Logout" Button */
@@ -56,7 +63,7 @@
     padding: 8px 18px;
     border-radius: 5px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }

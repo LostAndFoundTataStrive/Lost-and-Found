@@ -1,4 +1,5 @@
 import './Banner.css'
+import { useNavigate } from "react-router-dom";
 
 const Title=()=>{
     return(
@@ -11,14 +12,16 @@ const Title=()=>{
     )
 }
 
-const Button=()=>{
-    return(
+const Button = () => {
+    const navigate = useNavigate();
+
+    return (
         <div className="btn">
-            <button>+ Report Lost Item</button>
-            <button>+ Report Found Item</button>
+            <button onClick={() => navigate("/lost")}>+ Report Lost Item</button>
+            <button onClick={() => navigate("/found")}>+ Report Found Item</button>
         </div>
-    )
-}
+    );
+};
 
 const Banner=()=>{
     return(

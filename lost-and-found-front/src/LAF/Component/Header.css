@@ -1,31 +1,43 @@
-/* Header Container matching your screenshot */
+/* Main Header Bar */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: #ffffff;
-    padding: 16px 48px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 12px 48px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
 /* Logo Section */
-.img {
+.header .img {
     display: flex;
     align-items: center;
 }
 
-.img img {
+.header .img a {
+    display: flex;
+    align-items: center;
+}
+
+.header .img img {
     height: 44px;
     width: auto;
     object-fit: contain;
     cursor: pointer;
 }
 
-/* Navigation List Section (Plain blue text links, active underline) */
-.list ul {
+/* Right Group: Nav Links + Avatar */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Navigation List */
+.header .list ul {
     display: flex;
     align-items: center;
     gap: 28px;
@@ -34,31 +46,22 @@
     padding: 0;
 }
 
-.list ul a {
+.header .list ul li a {
     text-decoration: none;
     color: #1e40af;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 600;
-    transition: color 0.2s ease;
-}
-
-.list ul li {
-    padding: 4px 2px;
+    padding: 6px 2px;
     border-bottom: 2px solid transparent;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Active state for Home (first link) & hover state for all links */
-.list ul a:first-child {
-    color: #2563eb;
-}
-
-.list ul a:first-child li,
-.list ul a:hover li {
+.header .list ul li a:hover {
     color: #2563eb;
     border-bottom: 2px solid #2563eb;
 }
 
+/* Dynamic Circular Profile Avatar */
 .header-avatar {
     width: 40px;
     height: 40px;
@@ -70,6 +73,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
     cursor: pointer;
     overflow: hidden;
     border: 2px solid #e2e8f0;
@@ -100,7 +104,7 @@
         gap: 12px;
     }
 
-    .list ul {
+    .header .list ul {
         flex-wrap: wrap;
         justify-content: center;
         gap: 16px;

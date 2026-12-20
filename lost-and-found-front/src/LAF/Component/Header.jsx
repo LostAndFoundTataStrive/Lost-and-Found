@@ -1,22 +1,24 @@
+import { Link } from 'react-router-dom'
 import './Header.css'
 
-const Logo=()=>{
-    return(
+const Logo = () => {
+    return (
         <div className="img">
-            <img src="LAF logo.png" alt="" />
+            <Link to="/">
+                <img src="/LAF logo.png" alt="" />
+            </Link>
         </div>
     )
 }
 
-const Section=()=>{
-    return(
+const Section = () => {
+    return (
         <div className="list">
             <ul>
-                <a href="/"><li>Home</li></a>
-                <a href="/"><li>Lost Item</li></a>
-                <a href="/"><li>Found Item</li></a>
-                <a href="/"><li>Notification</li></a>
-                <a href="/"><li>Profile</li></a>
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/lost">Lost Item</Link></li>
+                <li><Link to="/found">Found Item</Link></li>
+                <li><Link to="/notifications">Notification</Link></li>
             </ul>
         </div>
     )
@@ -24,31 +26,35 @@ const Section=()=>{
 
 const Profile = () => {
     const savedProfile = JSON.parse(localStorage.getItem("laf_user_profile") || "null");
-    const image = savedProfile?.profilePicture || null;
+    const rawImage = savedProfile?.profilePicture || null;
+    const isValidImage =
+        rawImage && (rawImage.startsWith("data:image/") || rawImage.startsWith("http") || rawImage.startsWith("/"));
     const fullName = savedProfile?.fullName?.trim() || "";
     const initial = fullName ? fullName.charAt(0).toUpperCase() : "U";
 
     return (
-        <a
-            href="/profile"
+        <Link
+            to="/profile"
             className="header-avatar"
             title={fullName ? `${fullName} - Go to Profile` : "Go to Profile"}
         >
-            {image ? (
-                <img src={image} alt={fullName || "Profile"} />
+            {isValidImage ? (
+                <img src={rawImage} alt={fullName || "Profile"} />
             ) : (
                 <span>{initial}</span>
             )}
-        </a>
+        </Link>
     );
 };
 
-const Header=()=>{
-    return(
+const Header = () => {
+    return (
         <div className="header">
-            <Logo/>
-            <Section/>
-            <Profile/>
+            <Logo />
+            <div className="header-right">
+                <Section />
+                <Profile />
+            </div>
         </div>
     )
 }

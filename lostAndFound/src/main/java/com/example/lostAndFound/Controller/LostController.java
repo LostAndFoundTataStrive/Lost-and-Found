@@ -10,6 +10,7 @@ import com.example.lostAndFound.Entity.Lost;
 import com.example.lostAndFound.Service.LostService;
 
 @RestController
+@CrossOrigin(origins="http://localhost:5173")
 @RequestMapping("/lost")
 public class LostController {
 
