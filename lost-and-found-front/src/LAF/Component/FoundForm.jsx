@@ -30,10 +30,8 @@ const FoundForm = () => {
 
     const [categories, setCategories] = useState([]);
     const [locations, setLocations] = useState([]);
-    const [foundReports, setFoundReports] = useState([]);
     const [editingId, setEditingId] = useState(null);
     const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
     const [currentUser, setCurrentUser] = useState({
@@ -46,16 +44,6 @@ const FoundForm = () => {
     const isOrganization = ["ORGANIZATION", "ORG", "ADMIN"].includes(
         String(currentUser.userRole || "USER").toUpperCase()
     );
-
-    const fetchFoundReports = async () => {
-        try {
-            const res = await fetch("http://localhost:8080/foundReports/fetch");
-            const data = await res.json();
-            setFoundReports(Array.isArray(data) ? data : []);
-        } catch (err) {
-            console.error("Error loading found reports:", err);
-        }
-    };
 
     // Load user profile, dropdown data, and any item passed from Section.jsx
     useEffect(() => {
@@ -95,8 +83,6 @@ const FoundForm = () => {
             .then((res) => res.json())
             .then((data) => setLocations(Array.isArray(data) ? data : []))
             .catch((err) => console.error("Error loading locations:", err));
-
-        fetchFoundReports();
     }, [passedEditItem]);
 
     const handleChange = (e) => {
@@ -110,63 +96,9 @@ const FoundForm = () => {
         setFormData((prev) => ({ ...prev, imageUrl: file.name }));
     };
 
-    const handleEdit = (report) => {
-        setError("");
-        setSuccess("");
-        setEditingId(report.foundReportId);
-        setFormData({
-            categoryName: report.category?.categoryName || "",
-            locationName: report.location?.locationname || "",
-            itemName: report.itemName || "",
-            foundDate: report.foundDate || "",
-            description: report.description || "",
-            imageUrl: report.imageUrl || "",
-            status: report.status || "PENDING"
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    const handleCancelEdit = () => {
-        setEditingId(null);
-        setFormData(EMPTY_FORM);
-        setError("");
-        setSuccess("");
-    };
-
-    const handleDelete = async (id, itemName) => {
-        if (!window.confirm(`Are you sure you want to delete "${itemName}"?`)) return;
-
-        setError("");
-        setSuccess("");
-
-        try {
-            const res = await fetch(`http://localhost:8080/foundReports/delete/${id}`, {
-                method: "DELETE"
-            });
-
-            if (!res.ok) {
-                const msg = await res.text();
-                setError(`Failed to delete (${res.status}): ${msg}`);
-                return;
-            }
-
-            if (editingId === id) {
-                handleCancelEdit();
-            }
-
-            setSuccess("Found report deleted successfully!");
-            window.dispatchEvent(new Event("laf_data_updated"));
-            await fetchFoundReports();
-        } catch (err) {
-            console.error("Network error:", err);
-            setError("Cannot reach Spring Boot backend on http://localhost:8080");
-        }
-    };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
-        setSuccess("");
 
         if (!currentUser.userId && !editingId) {
             setError("No User ID found. Please register your profile on the Profile page first.");
@@ -242,8 +174,6 @@ const FoundForm = () => {
             }
 
             const isUpdating = editingId !== null;
-            const originalReport =
-                foundReports.find((r) => r.foundReportId === editingId) || passedEditItem;
 
             const payload = {
                 ...(isUpdating ? { foundReportId: Number(editingId) } : {}),
@@ -258,7 +188,7 @@ const FoundForm = () => {
                 status: isUpdating
                     ? isOrganization
                         ? formData.status
-                        : originalReport?.status || "PENDING"
+                        : passedEditItem?.status || "PENDING"
                     : "PENDING"
             };
 
@@ -312,12 +242,6 @@ const FoundForm = () => {
                 {error && (
                     <p style={{ color: "#dc2626", fontSize: "14px", marginBottom: "16px" }}>
                         {error}
-                    </p>
-                )}
-
-                {success && (
-                    <p style={{ color: "#16a34a", fontSize: "14px", marginBottom: "16px" }}>
-                        {success}
                     </p>
                 )}
 
@@ -444,11 +368,7 @@ const FoundForm = () => {
                 </div>
 
                 <div className="form-actions">
-                    <button
-                        type="button"
-                        className="btn1"
-                        onClick={editingId ? () => navigate("/") : handleCancelEdit}
-                    >
+                    <button type="button" className="btn1" onClick={() => navigate("/")}>
                         Cancel
                     </button>
                     <button type="submit" className="btn2" disabled={submitting}>
@@ -456,69 +376,6 @@ const FoundForm = () => {
                     </button>
                 </div>
             </form>
-
-            {/* Show Found Reports table only when NOT editing/updating */}
-            {!editingId && (
-                <div className="found-card" style={{ marginTop: "24px", overflowX: "auto" }}>
-                    <h3>Found Reports</h3>
-                    <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "12px" }}>
-                        <thead>
-                            <tr style={{ textAlign: "left", borderBottom: "1px solid #e5e7eb" }}>
-                                <th style={{ padding: "8px" }}>ID</th>
-                                <th style={{ padding: "8px" }}>User ID</th>
-                                <th style={{ padding: "8px" }}>Item</th>
-                                <th style={{ padding: "8px" }}>Date</th>
-                                <th style={{ padding: "8px" }}>Category</th>
-                                <th style={{ padding: "8px" }}>Location</th>
-                                <th style={{ padding: "8px" }}>Status</th>
-                                <th style={{ padding: "8px" }}>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {foundReports.length === 0 ? (
-                                <tr>
-                                    <td colSpan="8" style={{ textAlign: "center", padding: "16px" }}>
-                                        No found reports yet.
-                                    </td>
-                                </tr>
-                            ) : (
-                                foundReports.map((report) => (
-                                    <tr
-                                        key={report.foundReportId}
-                                        style={{ borderBottom: "1px solid #f3f4f6" }}
-                                    >
-                                        <td style={{ padding: "8px" }}>{report.foundReportId}</td>
-                                        <td style={{ padding: "8px" }}>{report.user?.userId ?? "-"}</td>
-                                        <td style={{ padding: "8px" }}>{report.itemName}</td>
-                                        <td style={{ padding: "8px" }}>{report.foundDate}</td>
-                                        <td style={{ padding: "8px" }}>
-                                            {report.category?.categoryName || "-"}
-                                        </td>
-                                        <td style={{ padding: "8px" }}>
-                                            {report.location?.locationname || "-"}
-                                        </td>
-                                        <td style={{ padding: "8px" }}>{report.status || "PENDING"}</td>
-                                        <td style={{ padding: "8px", display: "flex", gap: "8px" }}>
-                                            <button type="button" onClick={() => handleEdit(report)}>
-                                                Edit
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    handleDelete(report.foundReportId, report.itemName)
-                                                }
-                                                style={{ color: "#dc2626" }}
-                                            >
-                                                Delete
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))
-                            )}
-                        </tbody>
-                    </table>
-                </div>
-            )}
         </div>
     );
 };
