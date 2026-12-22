@@ -42,7 +42,7 @@ const Search = ({ searchTerm, setSearchTerm }) => {
 const View = () => {
     return (
         <div className="view">
-            <Link to="/">View All</Link>
+            <Link to="/view">View All</Link>
         </div>
     );
 };

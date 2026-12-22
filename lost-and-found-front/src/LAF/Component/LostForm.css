@@ -1,0 +1,200 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.lost-form {
+    min-height: 100vh;
+    background: #f3f7fa;
+    padding: 15px 20px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: Arial, sans-serif;
+}
+
+.lost-card {
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px 55px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+.lost-card h2 {
+    text-align: center;
+    font-size: 40px;
+    color: #2863db;
+    margin: 0 0 12px;
+}
+
+.lost-card .subtitle {
+    text-align: center;
+    color: #687587;
+    font-size: 18px;
+    margin-bottom: 42px;
+}
+
+.lost-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 36px;
+}
+
+.lost-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.lost-group label {
+    font-size: 19px;
+    font-weight: bold;
+    color: #344054;
+    margin-bottom: 12px;
+}
+
+.lost-group input,
+.lost-group select,
+.lost-group textarea {
+    width: 100%;
+    padding: 17px 19px;
+    font-size: 17px;
+    color: #344054;
+    background: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    font-family: Arial, sans-serif;
+}
+
+.lost-group input,
+.lost-group select {
+    height: 59px;
+}
+
+.lost-group textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.lost-group input:focus,
+.lost-group select:focus,
+.lost-group textarea:focus {
+    border-color: #2863db;
+    box-shadow: 0 0 4px rgba(40, 99, 219, 0.2);
+}
+
+.lost-group input::placeholder,
+.lost-group textarea::placeholder {
+    color: #818995;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.lost-upload {
+    height: 162px;
+    border: 2px dashed #9bb7eb;
+    border-radius: 12px;
+    background: #f2f5ff;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.lost-upload:hover {
+    background: #e9efff;
+    border-color: #2863db;
+}
+
+.upload-title {
+    color: #2863db;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.upload-sub {
+    color: #687587;
+    font-size: 15px;
+}
+
+.lost-actions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.lost-actions button {
+    width: 213px;
+    height: 58px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lost-cancel {
+    background: #dc2626;
+}
+
+.lost-cancel:hover {
+    background: #b91c1c;
+}
+
+.lost-submit {
+    background: #2863e9;
+}
+
+.lost-submit:hover {
+    background: #174bbd;
+}
+
+.lost-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.lost-error {
+    color: #dc2626;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+
+    .lost-card {
+        padding: 30px 20px;
+    }
+
+    .lost-card h2 {
+        font-size: 30px;
+    }
+
+    .lost-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .lost-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .lost-actions button {
+        width: 100%;
+    }
+}

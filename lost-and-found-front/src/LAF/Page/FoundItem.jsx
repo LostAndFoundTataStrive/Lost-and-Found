@@ -6,6 +6,7 @@ const FoundItem=()=>{
         <div>
             <Header/>
             <FoundForm/>
+
         </div>
     )
 }
