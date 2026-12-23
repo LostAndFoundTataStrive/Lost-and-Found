@@ -8,6 +8,8 @@ import ViewPage from "./LAF/Component/ViewPage";
 import Login from './LAF/Page/Login';
 import Register from './LAF/Page/Register';
 
+import OrganizationRegister from './LAF/Page/OrganizationRegister';
+
 
 const App = () => {
     return (
@@ -20,6 +22,7 @@ const App = () => {
             <Route path="/view" element={<ViewPage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/organization-register" element={<OrganizationRegister />} />
         </Routes>
     );
 };
