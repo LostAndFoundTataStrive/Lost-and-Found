@@ -1,0 +1,87 @@
+
+.org-register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    padding: 30px 15px;
+}
+
+.org-register-form {
+    width: 450px;
+    max-width: 100%;
+    padding: 35px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.org-register-form h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.org-register-form h3 {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.org-register-form h4 {
+    color: #2563eb;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.org-register-form label {
+    display: block;
+    margin: 15px 0 6px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.org-register-form input,
+.org-register-form select,
+.org-register-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.org-register-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.org-register-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.org-register-form button:hover {
+    background: #1d4ed8;
+}
+
+.org-register-form p {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.org-register-form a {
+    color: #2563eb;
+    text-decoration: none;
+}

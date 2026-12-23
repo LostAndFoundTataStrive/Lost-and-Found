@@ -8,89 +8,88 @@
 </head>
 <body>
 
-<!-- Top Navbar -->
-<header class="navbar">
-    <div class="brand">
-        <h2>Lost and Found</h2>
-        <p>Management System</p>
-    </div>
-    <nav class="nav-links">
-        <a href="UserHomePage.html" class="active">Home</a>
-        <a href="FoundItem.html">Found Item</a>
-        <a href="#" onclick="alert('No new notifications')">Notifications</a>
-        <a href="UserProfile.html">Profile</a>
-    </nav>
-</header>
-
-<!-- Main Content -->
-<main class="container">
-
-    <!-- Blue Hero Banner -->
-    <section class="hero-banner">
-        <div class="hero-text">
-            <h1>Lost and Found</h1>
-            <h3>Management System</h3>
-            <p>Report | Search | Claim</p>
-            <p>Find What Matters!</p>
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <div class="brand">
+            <h2>Lost and Found</h2>
+            <p>Management System</p>
         </div>
-        <div class="hero-actions">
-            <a href="#lost-report" class="btn-hero btn-lost">+ Report Lost Item</a>
-            <a href="FoundItem.html" class="btn-hero btn-found">+ Report Found Item</a>
-        </div>
-    </section>
+        <nav class="nav-links">
+            <a href="UserHomePage.html" class="active">Home</a>
+            <a href="#">Lost Item</a>
+            <a href="FoundItem.html">Found Item</a>
+            <a href="#" onclick="alert('No new notifications')">Notifications</a>
+            <a href="UserProfile.html">Profile</a>
+        </nav>
+    </header>
 
-    <!-- 3 Stat Cards -->
-    <section class="stats-grid">
-        <div class="stat-card">
-            <h4>My Lost Reports</h4>
-            <div class="stat-number" id="lostCount">0</div>
-        </div>
-        <div class="stat-card">
-            <h4>My Found Reports</h4>
-            <div class="stat-number" id="foundCount">0</div>
-        </div>
-        <div class="stat-card">
-            <h4>Active Claims</h4>
-            <div class="stat-number" id="claimCount">0</div>
-        </div>
-    </section>
+    <!-- Main Content -->
+    <main class="container">
 
-    <!-- Recent Reports & Items Table -->
-    <section class="table-card">
-        <div class="table-header">
-            <h3>Recent Lost & Found Items</h3>
-            <input type="text" id="searchInput" class="search-box" placeholder="Search by item or location..." onkeyup="filterTable()">
-        </div>
+        <!-- Blue Hero Banner -->
+        <section class="hero-banner">
+            <div class="hero-text">
+                <h1>Lost and Found</h1>
+                <h3>Management System</h3>
+                <p>Report | Search | Claim</p>
+                <p>Find What Matters!</p>
+            </div>
+            <div class="hero-actions">
+                <a href="LostItem.html" class="btn-hero btn-lost">+ Report Lost Item</a>
+                <a href="FoundItem.html" class="btn-hero btn-found">+ Report Found Item</a>
+            </div>
+        </section>
 
-        <table>
-            <thead>
-            <tr>
-                <th>Item ID</th>
-                <th>Item Name</th>
-                <th>Category</th>
-                <th>Location</th>
-                <th>Lost or Found</th>
-                <th>Status</th>
-                <th>Date</th>
-            </tr>
-            </thead>
-            <tbody id="itemsTableBody">
-            <!-- Rows will be inserted dynamically or added here -->
-            </tbody>
-        </table>
-    </section>
+        <!-- 3 Stat Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h4>My Lost Reports</h4>
+                <div class="stat-number" id="lostCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>My Found Reports</h4>
+                <div class="stat-number" id="foundCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Active Claims</h4>
+                <div class="stat-number" id="claimCount">0</div>
+            </div>
+        </section>
 
-</main>
+        <!-- Recent Reports & Items Table -->
+        <section class="table-card">
+            <div class="table-header">
+                <h3>Recent Lost & Found Items</h3>
+                <input type="text" id="searchInput" class="search-box" placeholder="Search by item or location..." onkeyup="filterTable()">
+            </div>
 
-<script>
-    function filterTable() {
-        const filter = document.getElementById("searchInput").value.toLowerCase();
-        const rows = document.querySelectorAll("#itemsTableBody tr");
-        rows.forEach(row => {
-            const text = row.textContent.toLowerCase();
-            row.style.display = text.includes(filter) ? "" : "none";
-        });
-    }
-</script>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Lost or Found</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+            </table>
+        </section>
+
+    </main>
+
+    <script src="UserHomePage.js">
+        function filterTable() {
+            const filter = document.getElementById("searchInput").value.toLowerCase();
+            const rows = document.querySelectorAll("#itemsTableBody tr");
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? "" : "none";
+            });
+        }
+    </script>
 </body>
 </html>

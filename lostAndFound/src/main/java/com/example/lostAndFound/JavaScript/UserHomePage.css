@@ -1,120 +1,115 @@
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #f1f5f9;
+    background-color: #f4f7fb;
     color: #1e293b;
-    min-height: 100vh;
 }
 
-/* Navbar */
+/* Top Navbar */
 .navbar {
     background-color: #ffffff;
-    padding: 14px 32px;
+    padding: 16px 48px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .brand h2 {
-    font-size: 1.25rem;
     color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
 }
 
 .brand p {
-    font-size: 0.78rem;
     color: #64748b;
+    font-size: 12px;
 }
 
 .nav-links {
     display: flex;
-    gap: 20px;
+    gap: 28px;
     align-items: center;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #475569;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 6px 10px;
-    border-radius: 6px;
-    transition: background-color 0.2s, color 0.2s;
+    color: #1e40af;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-    background-color: #eff6ff;
     color: #2563eb;
-    font-weight: 600;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 3px;
 }
 
 /* Main Container */
 .container {
-    max-width: 1120px;
-    margin: 28px auto;
-    padding: 0 20px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
 }
 
-/* Hero Banner */
+/* Blue Hero Banner matching OrganizationHome */
 .hero-banner {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: #ffffff;
-    padding: 32px;
     border-radius: 14px;
+    padding: 42px 48px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
 }
 
 .hero-text h1 {
-    font-size: 2rem;
-    margin-bottom: 4px;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
 
 .hero-text h3 {
-    font-size: 1.1rem;
-    font-weight: 500;
-    opacity: 0.9;
-    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    opacity: 0.95;
 }
 
 .hero-text p {
-    font-size: 0.95rem;
-    opacity: 0.95;
+    font-size: 14px;
+    margin-bottom: 6px;
+    opacity: 0.9;
 }
 
 .hero-actions {
     display: flex;
     gap: 14px;
-    flex-wrap: wrap;
 }
 
 .btn-hero {
-    text-decoration: none;
-    padding: 12px 18px;
+    padding: 12px 22px;
     border-radius: 8px;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: transform 0.15s, background-color 0.2s;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-hero:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .btn-lost {
@@ -123,69 +118,72 @@ body {
 }
 
 .btn-found {
-    background-color: #1e40af;
+    background-color: #16a34a;
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-/* Stats Grid */
+/* 3 Stat Cards Row */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
 }
 
 .stat-card {
     background-color: #ffffff;
-    padding: 22px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
 .stat-card h4 {
-    font-size: 0.9rem;
-    color: #64748b;
-    margin-bottom: 8px;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-.stat-number {
-    font-size: 1.9rem;
-    font-weight: 700;
+.stat-card .stat-number {
     color: #2563eb;
+    font-size: 36px;
+    font-weight: 700;
 }
 
-/* Table Card */
+/* Table Section matching Recent Claims */
 .table-card {
     background-color: #ffffff;
-    padding: 24px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 24px 28px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
 }
 
 .table-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
     margin-bottom: 18px;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .table-header h3 {
-    font-size: 1.15rem;
-    color: #1e293b;
+    color: #1d4ed8;
+    font-size: 20px;
+    font-weight: 700;
 }
 
 .search-box {
-    padding: 9px 14px;
+    padding: 8px 14px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.9rem;
-    min-width: 240px;
+    font-size: 14px;
+    width: 260px;
+    outline: none;
 }
 
 .search-box:focus {
-    outline: none;
     border-color: #2563eb;
 }
 
@@ -194,37 +192,38 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+thead tr {
+    background-color: #2557a7;
+    color: #ffffff;
     text-align: left;
-    padding: 12px 14px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 0.92rem;
 }
 
-th {
-    background-color: #f8fafc;
-    color: #475569;
-    font-weight: 600;
+th, td {
+    padding: 14px 16px;
+    font-size: 14px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e2e8f0;
 }
 
 tbody tr:hover {
     background-color: #f8fafc;
 }
 
-@media (max-width: 640px) {
-    .navbar {
-        flex-direction: column;
-        gap: 10px;
-        padding: 14px 16px;
-    }
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
 
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
+.badge-lost {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
 
-    .hero-text h1 {
-        font-size: 1.6rem;
-    }
+.badge-found {
+    background-color: #dcfce7;
+    color: #15803d;
 }
