@@ -6,6 +6,7 @@ const EMPTY_FORM = {
     organizationId: "",
     fullName: "",
     email: "",
+    userpPassword: "",
     membershipId: "",
     userRole: "USER",
     mobileNumber: "",
@@ -42,6 +43,7 @@ const ProfileForm = () => {
                 organizationId: parsed.organizationId || "",
                 fullName: parsed.fullName || "",
                 email: parsed.email || "",
+                userpPassword: parsed.userpPassword || "",
                 membershipId: parsed.membershipId || "",
                 userRole: parsed.userRole || "USER",
                 mobileNumber: parsed.mobileNumber || "",
@@ -64,6 +66,7 @@ const ProfileForm = () => {
                     organizationId: dbUser.organization?.organizationid || parsed.organizationId || "",
                     fullName: dbUser.userFullName || "",
                     email: dbUser.userEmail || "",
+                    userpPassword: dbUser.userpPassword || "",
                     membershipId: dbUser.userMembershipId || "",
                     userRole: dbUser.userRole || "USER",
                     mobileNumber: parsed.mobileNumber || "",
@@ -125,7 +128,7 @@ const ProfileForm = () => {
             organization: { organizationid: Number(formData.organizationId) },
             userFullName: formData.fullName.trim(),
             userEmail: formData.email.trim(),
-            userpPassword: "Password@123",
+            userpPassword: formData.userpPassword,
             userMembershipId: formData.membershipId.trim(),
             userRole: formData.userRole || "USER",
             userVerificationStatus: "VERIFIED",
@@ -158,6 +161,7 @@ const ProfileForm = () => {
                 organizationId: savedUser.organization?.organizationid || Number(formData.organizationId),
                 fullName: savedUser.userFullName || formData.fullName.trim(),
                 email: savedUser.userEmail || formData.email.trim(),
+                userpPassword: savedUser.userpPassword || formData.userpPassword,
                 membershipId: savedUser.userMembershipId || formData.membershipId.trim(),
                 userRole: savedUser.userRole || formData.userRole || "USER",
                 mobileNumber: formData.mobileNumber,
@@ -205,26 +209,26 @@ const ProfileForm = () => {
 
         // Helper: fetch a resource, filter rows owned by this user, and DELETE each row
         const deleteUserRecords = async (resource, idField, getOwnerId) => {
-    try {
-        const res = await fetch(`http://localhost:8080/${resource}/fetch`);
-        if (!res.ok) return;
+            try {
+                const res = await fetch(`http://localhost:8080/${resource}/fetch`);
+                if (!res.ok) return;
 
-        const data = await res.json();
-        const userRows = (Array.isArray(data) ? data : []).filter(
-            (row) => Number(getOwnerId(row)) === targetUserId
-        );
+                const data = await res.json();
+                const userRows = (Array.isArray(data) ? data : []).filter(
+                    (row) => Number(getOwnerId(row)) === targetUserId
+                );
 
-        await Promise.all(
-            userRows.map((row) =>
-                fetch(`http://localhost:8080/${resource}/delete/${row[idField]}`, {
-                    method: "DELETE"
-                })
-            )
-        );
-    } catch (err) {
-        console.warn(`Skipping ${resource}:`, err);
-    }
-};
+                await Promise.all(
+                    userRows.map((row) =>
+                        fetch(`http://localhost:8080/${resource}/delete/${row[idField]}`, {
+                            method: "DELETE"
+                        })
+                    )
+                );
+            } catch (err) {
+                console.warn(`Skipping ${resource}:`, err);
+            }
+        };
 
         try {
             // 1. Delete child records first (Notifications & Claims)

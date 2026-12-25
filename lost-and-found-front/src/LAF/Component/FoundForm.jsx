@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./FoundForm.css";
+import { addNotification } from "./Notify";
 
 const DEFAULT_CATEGORIES = [
     { categoryName: "Electronics", categoryDescription: "Phones, laptops, chargers, headphones, and gadgets" },
@@ -209,13 +210,23 @@ const FoundForm = () => {
                 return;
             }
 
+            addNotification({
+                userId: userId,
+                organizationId: orgId,
+                title: isUpdating ? "Found Report Updated" : "Found Report Submitted",
+                message: isUpdating
+                    ? `Your found item report for "${formData.itemName}" has been updated.`
+                    : `Your found item report for "${formData.itemName}" has been submitted successfully.`,
+                type: isUpdating ? "UPDATE" : "FOUND"
+            });
+
             alert(
                 isUpdating
                     ? "Found item updated successfully!"
                     : "Found item submitted successfully!"
             );
             window.dispatchEvent(new Event("laf_data_updated"));
-            navigate("/");
+            navigate("/user");
         } catch (err) {
             console.error("Network error:", err);
             setError("Cannot reach Spring Boot backend on http://localhost:8080");
@@ -368,7 +379,7 @@ const FoundForm = () => {
                 </div>
 
                 <div className="form-actions">
-                    <button type="button" className="btn1" onClick={() => navigate("/")}>
+                    <button type="button" className="btn1" onClick={() => navigate("/user")}>
                         Cancel
                     </button>
                     <button type="submit" className="btn2" disabled={submitting}>

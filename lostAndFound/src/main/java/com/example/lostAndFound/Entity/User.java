@@ -23,7 +23,6 @@ public class User {
     private String userEmail;
     private String userpPassword;
     private String userMembershipId;
-    private String userRole;
     private String userVerificationStatus;
     private String userCreatedAt;
 }

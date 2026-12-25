@@ -40,6 +40,7 @@ public class OrganizationService {
             organization1.setOrganizationaddress(organization.getOrganizationaddress());
             organization1.setOrganizationstatus(organization.getOrganizationstatus());
             organization1.setOrganizationcreatedat(organization.getOrganizationcreatedat());
+            organization1.setOrganizationpassword(organization.getOrganizationpassword());
 
             return organizationRepository.save(organization1);
         }

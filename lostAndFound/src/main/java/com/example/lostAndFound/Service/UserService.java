@@ -36,7 +36,6 @@ public class UserService {
             user1.setUserFullName(user.getUserFullName());
             user1.setUserEmail(user.getUserEmail());
             user1.setUserMembershipId(user.getUserMembershipId());
-            user1.setUserRole(user.getUserRole());
             user1.setUserVerificationStatus(user.getUserVerificationStatus());
             user1.setUserpPassword(user.getUserpPassword());
             user1.setUserCreatedAt(user.getUserCreatedAt());

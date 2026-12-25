@@ -1,47 +1,102 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./OrganizationRegister.css";
 
 const OrganizationRegister = () => {
+    const navigate = useNavigate();
+
     const [form, setForm] = useState({
         organizationName: "",
         organizationType: "",
         email: "",
-        phone: "",
         address: "",
-        adminName: "",
-        adminEmail: "",
         password: "",
         confirmPassword: ""
     });
+
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError("");
 
         if (form.password.length < 8) {
-            alert("Password must contain at least 8 characters.");
+            setError("Password must contain at least 8 characters.");
             return;
         }
 
         if (form.password !== form.confirmPassword) {
-            alert("Passwords do not match.");
+            setError("Passwords do not match.");
             return;
         }
 
-        alert("Organization registration form validated successfully!");
+        setLoading(true);
+
+        const payload = {
+            organizationname: form.organizationName.trim(),
+            organizationtype: form.organizationType,
+            organizationemail: form.email.trim(),
+            organizationaddress: form.address.trim(),
+            organizationpassword: form.password,
+            organizationstatus: "ACTIVE",
+            organizationcreatedat: new Date().toISOString().split("T")[0]
+        };
+
+        try {
+            const res = await fetch("http://localhost:8080/organization/insert", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const msg = await res.text();
+                setError(`Failed to register organization (${res.status}): ${msg}`);
+                setLoading(false);
+                return;
+            }
+
+            const savedOrg = await res.json();
+            alert(
+                `Organization registered successfully!${
+                    savedOrg?.organizationid ? ` Organization ID: ${savedOrg.organizationid}` : ""
+                }`
+            );
+
+            setForm({
+                organizationName: "",
+                organizationType: "",
+                email: "",
+                address: "",
+                password: "",
+                confirmPassword: ""
+            });
+
+            navigate("/login");
+        } catch (err) {
+            console.error("Network error:", err);
+            setError("Cannot reach Spring Boot backend on http://localhost:8080");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <div className="org-register-container">
             <form className="org-register-form" onSubmit={handleSubmit}>
-
-                <h1>FindBack</h1>
+                <img id="img" src="LAF logo.png" alt="LAF Logo" />
                 <h3>Register Your Organization</h3>
+
+                {error && (
+                    <p style={{ color: "#dc2626", fontSize: "14px", marginBottom: "10px" }}>
+                        {error}
+                    </p>
+                )}
 
                 <h4>Organization Details</h4>
 
@@ -80,16 +135,6 @@ const OrganizationRegister = () => {
                     required
                 />
 
-                <label>Contact Number</label>
-                <input
-                    type="tel"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="Enter contact number"
-                    required
-                />
-
                 <label>Organization Address</label>
                 <textarea
                     name="address"
@@ -99,33 +144,13 @@ const OrganizationRegister = () => {
                     required
                 />
 
-                <h4>Administrator Account Details</h4>
-
-                <label>Administrator Name</label>
-                <input
-                    name="adminName"
-                    value={form.adminName}
-                    onChange={handleChange}
-                    placeholder="Enter administrator name"
-                    required
-                />
-
-                <label>Administrator Email</label>
-                <input
-                    type="email"
-                    name="adminEmail"
-                    value={form.adminEmail}
-                    onChange={handleChange}
-                    placeholder="Enter administrator email"
-                    required
-                />
-
                 <label>Password</label>
                 <input
                     type="password"
                     name="password"
                     value={form.password}
                     onChange={handleChange}
+                    placeholder="Enter password (min 8 characters)"
                     required
                 />
 
@@ -135,15 +160,17 @@ const OrganizationRegister = () => {
                     name="confirmPassword"
                     value={form.confirmPassword}
                     onChange={handleChange}
+                    placeholder="Confirm password"
                     required
                 />
 
-                <button type="submit">Register Organization</button>
+                <button type="submit" disabled={loading}>
+                    {loading ? "Registering..." : "Register Organization"}
+                </button>
 
                 <p>
                     Already registered? <Link to="/login">Login here</Link>
                 </p>
-
             </form>
         </div>
     );

@@ -70,3 +70,10 @@
     color: #2563eb;
     text-decoration: none;
 }
+
+#img {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 0 auto 12px;
+}

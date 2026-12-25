@@ -7,7 +7,6 @@ const Title=()=>{
             <p>Recover What's Lost<br/>
                 Return What's Found!
             </p>
-            
         </div>
     )
 }

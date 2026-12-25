@@ -10,8 +10,9 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
+
 public class Organization {
 
     @Id
@@ -24,4 +25,5 @@ public class Organization {
     private String organizationaddress;
     private String organizationstatus;
     private String organizationcreatedat;
+    private String organizationpassword;
 }

@@ -69,3 +69,52 @@
     color: #2563eb;
     text-decoration: none;
 }
+
+#img {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
+.login-type-toggle {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.login-form .toggle-btn {
+    flex: 1;
+    width: auto;
+    margin-top: 0;
+    padding: 10px 12px;
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.login-form .toggle-btn:hover {
+    background: #cbd5e1;
+}
+
+.login-form .toggle-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.forgot-link {
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
