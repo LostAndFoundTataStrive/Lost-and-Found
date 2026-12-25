@@ -1,0 +1,169 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef5fb;
+}
+
+.main-container {
+    min-height: 100vh;
+    background-color: #eef5fb;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo h3 {
+    color: #2860a8;
+    font-size: 23px;
+}
+
+.logo p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2860a8;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #123d75;
+}
+
+/* Page Heading */
+.page-heading {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.page-heading h1 {
+    color: #2860a8;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* Claims Container */
+.claims-container {
+    width: 92%;
+    margin: 0 auto 40px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.claims-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.claims-header h2 {
+    color: #2860a8;
+    font-size: 22px;
+}
+
+.search-input {
+    width: 260px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    border-color: #2860d8;
+}
+
+/* Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-wrapper th {
+    background-color: #dceeff;
+    color: #24568e;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.table-wrapper td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #444;
+    font-size: 14px;
+}
+
+.no-claims {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .claims-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .claims-container {
+        overflow: hidden;
+    }
+
+    .table-wrapper table {
+        min-width: 800px;
+    }
+}

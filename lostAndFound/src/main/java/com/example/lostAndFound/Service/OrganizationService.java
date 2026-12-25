@@ -1,10 +1,13 @@
+
 package com.example.lostAndFound.Service;
 
 import com.example.lostAndFound.Entity.Organization;
 import com.example.lostAndFound.Repository.OrganizationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -17,8 +20,8 @@ public class OrganizationService {
         return organizationRepository.save(organization);
     }
 
-    public List<Organization> insertMany(List<Organization> organization) {
-        return organizationRepository.saveAll(organization);
+    public List<Organization> insertMany(List<Organization> organizations) {
+        return organizationRepository.saveAll(organizations);
     }
 
     public List<Organization> fetch() {
@@ -30,28 +33,30 @@ public class OrganizationService {
     }
 
     public Organization update(Integer id, Organization organization) {
-        Organization organization1 =
-                organizationRepository.findById(id).orElse(null);
 
-        if (organization1 != null) {
-            organization1.setOrganizationname(organization.getOrganizationname());
-            organization1.setOrganizationtype(organization.getOrganizationtype());
-            organization1.setOrganizationemail(organization.getOrganizationemail());
-            organization1.setOrganizationaddress(organization.getOrganizationaddress());
-            organization1.setOrganizationstatus(organization.getOrganizationstatus());
-            organization1.setOrganizationcreatedat(organization.getOrganizationcreatedat());
+        Organization existing = organizationRepository
+                .findById(id).orElse(null);
 
-            return organizationRepository.save(organization1);
+        if (existing != null) {
+
+            existing.setOrganizationname(organization.getOrganizationname());
+            existing.setOrganizationtype(organization.getOrganizationtype());
+            existing.setOrganizationemail(organization.getOrganizationemail());
+            existing.setOrganizationaddress(organization.getOrganizationaddress());
+
+            return organizationRepository.save(existing);
         }
 
         return null;
     }
 
     public String delete(Integer id) {
+
         if (organizationRepository.existsById(id)) {
             organizationRepository.deleteById(id);
             return "Data deleted successfully";
         }
-        return null;
+
+        return "Organization not found";
     }
 }
