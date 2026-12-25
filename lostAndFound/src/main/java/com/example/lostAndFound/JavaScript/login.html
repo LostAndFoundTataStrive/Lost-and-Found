@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lost and Found - Login</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +13,16 @@
 
         <h1>Lost and Found</h1>
         <p class="subtitle">Login to your account</p>
+
+        <div class="account-switch">
+            <input type="radio" id="typeUser" name="accountType" value="USER" checked>
+            <label for="typeUser">User</label>
+
+            <span class="divider">|</span>
+
+            <input type="radio" id="typeOrg" name="accountType" value="ORGANIZATION">
+            <label for="typeOrg">Organization</label>
+        </div>
 
         <form id="loginForm">
 
@@ -34,14 +42,6 @@
                     required
             >
 
-            <label for="role">Login As</label>
-            <select id="role" required>
-                <option value="">Select your role</option>
-                <option value="STUDENT">Student</option>
-                <option value="FACULTY">Faculty</option>
-                <option value="ADMIN">Admin</option>
-            </select>
-
             <button type="submit">Login</button>
 
             <p id="message"></p>
@@ -50,13 +50,13 @@
 
         <p class="login-link">
             Don't have an account?
-            <a href="register.html">Register here</a>
+            <a id="registerLink" href="register-user.html">Register here</a>
         </p>
 
     </div>
 </div>
 
-<script src="js/login.js"></script>
+<script src="login.js"></script>
 
 </body>
 </html>

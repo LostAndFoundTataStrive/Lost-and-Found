@@ -1,0 +1,139 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef5fb;
+}
+
+.main-container {
+    min-height: 100vh;
+    background-color: #eef5fb;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo h3 {
+    color: #2860a8;
+    font-size: 23px;
+}
+
+.logo p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2860a8;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: #123d75;
+}
+
+/* Profile Container */
+.profile-container {
+    width: 90%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px 40px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.profile-container h1 {
+    text-align: center;
+    color: #2860a8;
+    font-size: 27px;
+    margin-bottom: 28px;
+}
+
+/* Form */
+.profile-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-container label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 14px;
+}
+
+.profile-container input,
+.profile-container select {
+    width: 100%;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    background-color: white;
+}
+
+.profile-container input:focus,
+.profile-container select:focus {
+    border-color: #2860d8;
+    box-shadow: 0 0 4px rgba(40, 96, 216, 0.15);
+}
+
+/* Save Button */
+.profile-container button {
+    height: 46px;
+    margin-top: 28px;
+    background-color: #2860d8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profile-container button:hover {
+    background-color: #1749b5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile-container {
+        width: 94%;
+        padding: 25px 20px;
+    }
+}

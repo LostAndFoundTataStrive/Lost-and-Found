@@ -1,5 +1,7 @@
+
 package com.example.lostAndFound.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,7 +18,7 @@ import lombok.NoArgsConstructor;
 public class Organization {
 
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer organizationid;
 
     private String organizationname;
@@ -25,5 +27,10 @@ public class Organization {
     private String organizationaddress;
     private String organizationstatus;
     private String organizationcreatedat;
+<<<<<<< HEAD
+=======
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+>>>>>>> a9570817a8a93d646809efff4928ffc2f78a56bd
     private String organizationpassword;
 }

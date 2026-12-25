@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Registration - Lost and Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="register-box">
+
+        <h1>Lost and Found Management System</h1>
+        <p class="subtitle">Register your organization</p>
+
+        <form id="orgRegisterForm">
+
+            <label for="orgName">Organization Name</label>
+            <input type="text" id="orgName" placeholder="Enter organization name" required>
+
+            <label for="orgEmail">Official Email Address</label>
+            <input type="email" id="orgEmail" placeholder="Enter official email" required>
+
+            <label for="orgType">Organization Type</label>
+            <select id="orgType" required>
+                <option value="">Select organization type</option>
+                <option value="UNIVERSITY">University / College</option>
+                <option value="SCHOOL">School</option>
+                <option value="CORPORATE">Corporate / Office</option>
+                <option value="PUBLIC_VENUE">Public Venue / Transit</option>
+            </select>
+
+            <label for="orgLocation">City / Campus Location</label>
+            <input type="text" id="orgLocation" placeholder="Enter city or campus location" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create a password" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+            <button type="submit">Register Organization</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </p>
+
+    </div>
+</div>
+
+<script src="register-organization.js"></script>
+
+</body>
+</html>
