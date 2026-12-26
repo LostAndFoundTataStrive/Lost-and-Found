@@ -1,8 +1,23 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { organizationApi } from "../../api";
 import "./OrganizationProfile.css";
+
+function getStoredOrg() {
+    const savedOrg = localStorage.getItem("loggedInOrganization");
+    const savedProfile = localStorage.getItem("laf_user_profile");
+    if (!savedOrg && !savedProfile) return null;
+
+    const raw = JSON.parse(savedOrg || savedProfile);
+    return {
+        organizationid: raw.organizationid ?? raw.organizationId ?? "",
+        organizationname: raw.organizationname || raw.fullName || "",
+        organizationtype: raw.organizationtype || "",
+        organizationemail: raw.organizationemail || raw.email || "",
+        organizationaddress: raw.organizationaddress || "",
+        organizationstatus: raw.organizationstatus || "ACTIVE",
+        organizationcreatedat: raw.organizationcreatedat || ""
+    };
+}
 
 function OrganizationProfile() {
     const navigate = useNavigate();
@@ -21,24 +36,38 @@ function OrganizationProfile() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        const saved = localStorage.getItem("loggedInOrganization");
-
-        if (!saved) {
+        const org = getStoredOrg();
+        if (!org || !org.organizationid) {
             navigate("/login");
             return;
         }
 
-        const org = JSON.parse(saved);
+        setOrganization(org);
 
-        setOrganization({
-            organizationid: org.organizationid ?? "",
-            organizationname: org.organizationname ?? "",
-            organizationtype: org.organizationtype ?? "",
-            organizationemail: org.organizationemail ?? "",
-            organizationaddress: org.organizationaddress ?? "",
-            organizationstatus: org.organizationstatus ?? "",
-            organizationcreatedat: org.organizationcreatedat ?? ""
-        });
+        // Sync latest organization details from MySQL
+        const syncOrg = async () => {
+            try {
+                const res = await fetch(`http://localhost:8080/organization/fetch/${org.organizationid}`);
+                if (!res.ok) return;
+                const dbOrg = await res.json();
+                if (dbOrg) {
+                    setOrganization({
+                        organizationid: dbOrg.organizationid ?? "",
+                        organizationname: dbOrg.organizationname ?? "",
+                        organizationtype: dbOrg.organizationtype ?? "",
+                        organizationemail: dbOrg.organizationemail ?? "",
+                        organizationaddress: dbOrg.organizationaddress ?? "",
+                        organizationstatus: dbOrg.organizationstatus ?? "",
+                        organizationcreatedat: dbOrg.organizationcreatedat ?? ""
+                    });
+                    localStorage.setItem("loggedInOrganization", JSON.stringify(dbOrg));
+                }
+            } catch (err) {
+                console.warn("Could not sync organization details:", err);
+            }
+        };
+
+        syncOrg();
     }, [navigate]);
 
     const handleChange = (e) => {
@@ -50,20 +79,28 @@ function OrganizationProfile() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         setMessage("");
         setError("");
 
         try {
-            const updated = await organizationApi.update(
-                organization.organizationid,
-                organization
+            const res = await fetch(
+                `http://localhost:8080/organization/update/${organization.organizationid}`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(organization)
+                }
             );
 
-            localStorage.setItem(
-                "loggedInOrganization",
-                JSON.stringify(updated)
-            );
+            if (!res.ok) {
+                const msg = await res.text();
+                throw new Error(msg || "Could not update profile.");
+            }
+
+            const updated = await res.json();
+
+            localStorage.setItem("loggedInOrganization", JSON.stringify(updated));
+            window.dispatchEvent(new Event("laf_data_updated"));
 
             setOrganization((previous) => ({
                 ...previous,
@@ -78,41 +115,36 @@ function OrganizationProfile() {
 
     const logout = () => {
         localStorage.removeItem("loggedInOrganization");
+        localStorage.removeItem("laf_user_profile");
         navigate("/login");
     };
 
     return (
         <div className="main-container">
-
             <nav className="navbar">
-
                 <div className="logo">
                     <h3>Lost and Found</h3>
                     <p>Management System</p>
                 </div>
 
                 <div className="nav-links">
-                    <Link to="/organization-home">Home</Link>
+                    <Link to="/organization">Home</Link>
                     <Link to="/organization-users">Users</Link>
                     <Link to="/organization-view">Claims</Link>
                     <Link to="/organization-profile">Profile</Link>
-
                     <button type="button" onClick={logout}>
                         Logout
                     </button>
                 </div>
-
             </nav>
 
             <div className="profile-container">
-
                 <h1>Organization Profile</h1>
 
                 {message && <p>{message}</p>}
                 {error && <p className="form-error">{error}</p>}
 
                 <form onSubmit={handleSubmit}>
-
                     <label>Organization ID</label>
                     <input
                         name="organizationid"
@@ -177,11 +209,8 @@ function OrganizationProfile() {
                     <button type="submit">
                         Save Profile
                     </button>
-
                 </form>
-
             </div>
-
         </div>
     );
 }

@@ -2,24 +2,15 @@ import { useEffect, useState } from "react";
 import Header from "./Header";
 import "./ViewPage.css";
 
-const formatStatus = (rawStatus) => {
-    const status = String(rawStatus || "").toUpperCase();
-
-    if (
-        status === "COMPLETED" ||
-        status === "CLAIMED" ||
-        status === "RESOLVED" ||
-        status === "APPROVED" ||
-        status === "RETURNED" ||
-        status === "CLOSED"
-    ) {
-        return "Completed";
+const normalizeStatus = (rawStatus) => {
+    const s = String(rawStatus || "").toUpperCase();
+    if (s === "APPROVED" || s === "ONGOING" || s === "COMPLETED") {
+        return s;
     }
-
-    return "Pending";
+    return "PENDING";
 };
 
-const ViewAll = () => {
+const ViewPage = () => {
     const [items, setItems] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [loading, setLoading] = useState(true);
@@ -27,15 +18,17 @@ const ViewAll = () => {
 
     const savedProfile = JSON.parse(localStorage.getItem("laf_user_profile") || "null");
     const loggedInUserId = savedProfile?.userId ? Number(savedProfile.userId) : null;
-    const userRole = String(savedProfile?.userRole || savedProfile?.role || "USER").toUpperCase();
-    const isOrganization =
-        userRole === "ORGANIZATION" || userRole === "ORG" || userRole === "ADMIN";
 
-    // Fetch all Lost and Found items
+    // Fetch Lost and Found items for the logged-in user
     const fetchAllItems = async () => {
         try {
             setLoading(true);
             setError("");
+
+            if (!loggedInUserId) {
+                setItems([]);
+                return;
+            }
 
             const [lostRes, foundRes] = await Promise.all([
                 fetch("http://localhost:8080/lost/fetch"),
@@ -49,46 +42,36 @@ const ViewAll = () => {
             const lostData = await lostRes.json();
             const foundData = await foundRes.json();
 
-            const formattedLost = (Array.isArray(lostData) ? lostData : [])
-                .map((item) => ({
-                    id: item.lostReportId,
-                    userId: item.user?.userId ?? null,
-                    itemName: item.itemName,
-                    category:
-                        item.category?.categoryName ||
-                        item.category?.categoryId || "-",
-                    location:
-                        item.location?.locationname ||
-                        item.location?.locationid || "-",
-                    type: "Lost",
-                    status: formatStatus(item.status),
-                    date: item.lostDate,
-                    createdAt: item.createdAt
-                }));
+            const formattedLost = (Array.isArray(lostData) ? lostData : []).map((item) => ({
+                rowKey: `Lost-${item.lostReportId}`,
+                id: item.lostReportId,
+                userId: item.user?.userId ?? null,
+                itemName: item.itemName,
+                category: item.category?.categoryName || item.category?.categoryId || "-",
+                location: item.location?.locationname || item.location?.locationid || "-",
+                type: "Lost",
+                status: normalizeStatus(item.status),
+                date: item.lostDate,
+                createdAt: item.createdAt
+            }));
 
-            const formattedFound = (Array.isArray(foundData) ? foundData : [])
-                .map((item) => ({
-                    id: item.foundReportId,
-                    userId: item.user?.userId ?? null,
-                    itemName: item.itemName,
-                    category:
-                        item.category?.categoryName ||
-                        item.category?.categoryId || "-",
-                    location:
-                        item.location?.locationname ||
-                        item.location?.locationid || "-",
-                    type: "Found",
-                    status: formatStatus(item.status),
-                    date: item.foundDate,
-                    createdAt: item.createdAt
-                }));
+            const formattedFound = (Array.isArray(foundData) ? foundData : []).map((item) => ({
+                rowKey: `Found-${item.foundReportId}`,
+                id: item.foundReportId,
+                userId: item.user?.userId ?? null,
+                itemName: item.itemName,
+                category: item.category?.categoryName || item.category?.categoryId || "-",
+                location: item.location?.locationname || item.location?.locationid || "-",
+                type: "Found",
+                status: normalizeStatus(item.status),
+                date: item.foundDate,
+                createdAt: item.createdAt
+            }));
 
-            const combined = [...formattedLost, ...formattedFound]
-                .filter((item) => {
-                    if (isOrganization) return true;
-                    if (!loggedInUserId) return false;
-                    return Number(item.userId) === loggedInUserId;
-                });
+            // Strictly show only the logged-in user's own items
+            const combined = [...formattedLost, ...formattedFound].filter(
+                (item) => Number(item.userId) === loggedInUserId
+            );
 
             // Sort newest items first
             combined.sort((a, b) => {
@@ -108,15 +91,13 @@ const ViewAll = () => {
 
     useEffect(() => {
         fetchAllItems();
-
         window.addEventListener("laf_data_updated", fetchAllItems);
-
         return () => {
             window.removeEventListener("laf_data_updated", fetchAllItems);
         };
-    }, []);
+    }, [loggedInUserId]);
 
-    // Search by item name, location, category, or type
+    // Search by item name, location, category, type, or status
     const filteredItems = items.filter((item) => {
         const search = searchTerm.toLowerCase();
 
@@ -124,7 +105,8 @@ const ViewAll = () => {
             String(item.itemName || "").toLowerCase().includes(search) ||
             String(item.location || "").toLowerCase().includes(search) ||
             String(item.category || "").toLowerCase().includes(search) ||
-            String(item.type || "").toLowerCase().includes(search)
+            String(item.type || "").toLowerCase().includes(search) ||
+            String(item.status || "").toLowerCase().includes(search)
         );
     });
 
@@ -145,13 +127,8 @@ const ViewAll = () => {
                     </div>
                 </div>
 
-                {loading && (
-                    <p className="viewall-message">Loading items...</p>
-                )}
-
-                {error && (
-                    <p className="viewall-error">{error}</p>
-                )}
+                {loading && <p className="viewall-message">Loading items...</p>}
+                {error && <p className="viewall-error">{error}</p>}
 
                 {!loading && !error && (
                     <div className="viewall-table-wrapper">
@@ -177,7 +154,7 @@ const ViewAll = () => {
                                     </tr>
                                 ) : (
                                     filteredItems.map((item) => (
-                                        <tr key={`${item.type}-${item.id}`}>
+                                        <tr key={item.rowKey}>
                                             <td>{item.id}</td>
                                             <td>{item.itemName}</td>
                                             <td>{item.category}</td>
@@ -207,4 +184,4 @@ const ViewAll = () => {
     );
 };
 
-export default ViewAll;
+export default ViewPage;

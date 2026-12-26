@@ -70,6 +70,7 @@ const Login = () => {
                     profilePicture: ""
                 };
 
+                localStorage.removeItem("loggedInOrganization");
                 localStorage.setItem("laf_user_profile", JSON.stringify(profileToSave));
                 window.dispatchEvent(new Event("laf_data_updated"));
 
@@ -98,22 +99,12 @@ const Login = () => {
                     return;
                 }
 
-                const profileToSave = {
-                    userId: "",
-                    organizationId: matchedOrg.organizationid,
-                    fullName: matchedOrg.organizationname || "",
-                    email: matchedOrg.organizationemail || "",
-                    membershipId: "",
-                    userRole: "ORGANIZATION",
-                    mobileNumber: "",
-                    profilePicture: ""
-                };
-
-                localStorage.setItem("laf_user_profile", JSON.stringify(profileToSave));
+                localStorage.removeItem("laf_user_profile");
+                localStorage.setItem("loggedInOrganization", JSON.stringify(matchedOrg));
                 window.dispatchEvent(new Event("laf_data_updated"));
 
                 alert(
-                    `Organization login successful! Welcome, ${profileToSave.fullName || profileToSave.email}.`
+                    `Organization login successful! Welcome, ${matchedOrg.organizationname || matchedOrg.organizationemail}.`
                 );
                 navigate("/organization");
             }
