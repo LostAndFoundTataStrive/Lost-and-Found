@@ -2,7 +2,7 @@ import FoundItem from './LAF/Page/FoundItem';
 import Main from './LAF/Page/Main';
 import Profile from './LAF/Page/Profile';
 import OrganizationHome from './LAF/Page/OrganizationHome';
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import LostItem from './LAF/Page/LostItem.jsx';
 import ViewPage from "./LAF/Component/ViewPage";
 import Login from './LAF/Page/Login';
@@ -16,6 +16,9 @@ import OrganizationProfile from './LAF/Component/OrganizationProfile.jsx';
 const App = () => {
     return (
         <Routes>
+            {/* Default route: redirect "/" to "/login" */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
+
             <Route path="/user" element={<Main />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/found" element={<FoundItem />} />
@@ -29,6 +32,9 @@ const App = () => {
             <Route path="/organization-users" element={<OrganizationUserInfo />} />
             <Route path="/organization-view" element={<OrganizationView />} />
             <Route path="/organization-profile" element={<OrganizationProfile />} />
+
+            {/* Catch-all: redirect unknown URLs to "/login" */}
+            <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
     );
 };
