@@ -433,30 +433,6 @@ const LostForm = () => {
                             placeholder="Color, brand, or distinguishing details..."
                         />
                     </div>
-
-                    {/* Upload Item Picture */}
-                    <div className="lost-group full-width">
-                        <label>Upload Item Picture</label>
-
-                        <label className="lost-upload">
-                            <span className="upload-title">
-                                {formData.imageUrl
-                                    ? `Selected: ${formData.imageUrl}`
-                                    : "+ Click to Upload Picture"}
-                            </span>
-
-                            <span className="upload-sub">
-                                Supports JPG, PNG, JPEG
-                            </span>
-
-                            <input
-                                type="file"
-                                accept=".jpg,.jpeg,.png"
-                                onChange={handleFileChange}
-                                hidden
-                            />
-                        </label>
-                    </div>
                 </div>
 
                 {/* Form Buttons */}

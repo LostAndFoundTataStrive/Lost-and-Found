@@ -359,23 +359,6 @@ const FoundForm = () => {
                         />
                     </div>
 
-                    <div className="form-group full-width">
-                        <label>Upload Item Picture</label>
-                        <label className="upload-box">
-                            <span className="upload-title">
-                                {formData.imageUrl
-                                    ? `Selected: ${formData.imageUrl}`
-                                    : "+ Click to Upload Picture"}
-                            </span>
-                            <span className="upload-sub">Supports JPG, PNG, JPEG</span>
-                            <input
-                                type="file"
-                                accept="image/*"
-                                onChange={handleFileChange}
-                                hidden
-                            />
-                        </label>
-                    </div>
                 </div>
 
                 <div className="form-actions">
