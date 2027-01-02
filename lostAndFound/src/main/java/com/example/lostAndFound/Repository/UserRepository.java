@@ -7,5 +7,4 @@ import com.example.lostAndFound.Entity.User;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Integer> {
-
 }

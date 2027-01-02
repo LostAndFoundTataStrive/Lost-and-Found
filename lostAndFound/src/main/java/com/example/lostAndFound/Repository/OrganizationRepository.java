@@ -7,5 +7,4 @@ import com.example.lostAndFound.Entity.Organization;
 
 @Repository
 public interface OrganizationRepository extends JpaRepository<Organization,Integer> {
-
 }

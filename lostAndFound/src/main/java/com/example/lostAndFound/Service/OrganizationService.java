@@ -1,11 +1,12 @@
 
 package com.example.lostAndFound.Service;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.example.lostAndFound.Entity.Organization;
 import com.example.lostAndFound.Repository.OrganizationRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import java.util.List;
 
 @Service
 public class OrganizationService {
